@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildTrack Analytics - Construction Project Tracking Dashboard</title>
+<style>
+:root{--navy:#0b1730;--navy2:#12224a;--card:#fff;--ink:#14203a;--mute:#6b7690;--line:#e6eaf2;--blue:#1e88e5;--orange:#f5a623;--green:#2e9e6a;--red:#e04848;--yellow:#f5b800}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#0b1730,#0e2145 60%,#0b1730);color:var(--ink);min-height:100vh}
+#sidebar{position:fixed;inset:0 auto 0 0;width:212px;background:linear-gradient(180deg,#0a1429,#0e1d3d);border-right:1px solid #1d2c52;display:flex;flex-direction:column;z-index:5}
+.logo{text-align:center;padding:20px 10px 14px;color:#fff;display:flex;flex-direction:column;align-items:center}
+.logo b{font-size:20px;margin-top:2px}.logo span{font-size:16px;opacity:.9}
+#nav{margin-top:14px;display:flex;flex-direction:column;gap:2px;flex:1;overflow-y:auto}
+#nav button{display:flex;align-items:center;gap:14px;border:0;background:none;color:#dbe4f7;font:inherit;font-size:15px;padding:13px 22px;cursor:pointer;text-align:left;border-radius:0 10px 10px 0;margin-right:8px}
+#nav button i{font-style:normal;width:20px;text-align:center;opacity:.85}
+#nav button:hover{background:#15264d}
+#nav button.active{background:var(--yellow);color:#111;font-weight:bold}
+.updated{display:flex;gap:10px;align-items:center;padding:16px 20px;color:#b9c6e4;font-size:12px;line-height:1.5}
+.updated b{color:#fff;font-size:13px}.dot{width:12px;height:12px;border-radius:50%;background:#2ecc71}
+#content{margin-left:212px;padding:0 20px 24px}
+.hero{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 8px 70px;overflow:hidden;color:#fff;min-height:190px}
+.scene{position:absolute;right:0;top:0;height:100%;width:70%;z-index:0}
+.hero-text,.hero-filters{position:relative;z-index:1}
+.hero h1{margin:0;font-size:40px;line-height:1.08;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.hero p{margin:10px 0 0;font-size:20px}.hero p i{color:var(--yellow);font-style:normal;margin:0 8px}
+.hero-filters{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:200px}
+.hero-filters select,.range{background:#10224a;color:#fff;border:1px solid #2a3e72;border-radius:10px;padding:11px 14px;font:inherit;font-size:15px;font-weight:bold}
+.range{font-weight:normal;font-size:13px}
+main{margin-top:-62px;position:relative;z-index:2}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#eef3fb;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.kpi.red{background:#fbeceb}.kpi.amber{background:#fdf1e2}.kpi.green{background:#e9f6ef}
+.kpi .ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex:none}
+.kpi .l{font-size:17px;font-weight:bold}.kpi .v{font-size:34px;font-weight:bold;line-height:1.1}
+.kpi .s{font-size:12px;color:var(--mute);margin-left:auto;align-self:flex-end;font-weight:bold}
+.grid{display:grid;gap:14px;margin-bottom:14px}
+.g3{grid-template-columns:1fr 1fr .8fr}.g3b{grid-template-columns:1.15fr .95fr 1fr}.g3c{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,0,0,.25);min-width:0}
+.card h3{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+.card h3 .tag{margin-left:auto;font-size:13px;color:var(--red)}
+.card h3 svg{flex:none}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:-4px 0 6px;flex-wrap:wrap}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.dash{border-radius:0;height:0;border-top:2px dashed var(--blue);width:16px;vertical-align:3px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:#333;font-weight:bold;border:1px solid var(--line);background:#fafbfd}
+td.n,th.n{text-align:right}
+.pill{padding:3px 12px;border-radius:12px;font-size:12px;color:#fff;font-weight:bold}
+.pill.Overdue,.pill.Delayed{background:var(--red)}.pill.Risk,.pill.AtRisk{background:var(--orange)}.pill.Completed{background:var(--green)}.pill.InProgress{background:var(--orange)}.pill.NotStarted{background:#8a94ab}.pill.OnTrack{background:var(--green)}
+.neg{color:var(--red);font-weight:bold}.pos{color:var(--green);font-weight:bold}
+.hb{display:flex;align-items:center;gap:10px;margin:11px 0;font-size:14px}
+.hb .nm{width:150px;flex:none}.hb .tr{flex:1;height:14px;background:#e9edf5;border-radius:7px;overflow:hidden}.hb .tr i{display:block;height:100%;background:linear-gradient(90deg,#1e88e5,#1565c0);border-radius:7px}
+.hb b{width:44px;text-align:right}
+.rings{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.ring{text-align:center;font-weight:bold;font-size:15px}.ring svg{display:block;margin:0 auto 4px}
+.insights{background:linear-gradient(135deg,#0d1d40,#14295a);color:#fff}
+.insights h3{color:var(--yellow)}
+.insights li{list-style:none;margin:10px 0;font-size:14px;display:flex;gap:8px;line-height:1.4}.insights ul{padding:0;margin:0}
+.insights li b{flex:none}.insights .ok{color:#4cd48b}.insights .bad{color:#ff7b6b}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:90px}.bar i{display:block;height:100%;border-radius:4px;background:var(--green)}
+button.save,button.btn{background:#1f3864;color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font:inherit;font-size:13px;font-weight:bold}
+button.btn.alt{background:var(--yellow);color:#111}button.btn.danger{background:var(--red)}
+td input{width:96px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+svg text{font-family:Arial;font-size:11px;fill:#444}
+.big .card{padding:20px}
+.pageTitle{color:#fff;margin:0 0 12px;font-size:20px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1f3864;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+#toast.show{opacity:1}
+@media(max-width:1250px){.g3,.g3b,.g3c{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){#sidebar{position:static;width:auto;flex-direction:row;overflow-x:auto}.logo,.updated{display:none}#nav{flex-direction:row}#nav button{white-space:nowrap;padding:12px 14px;margin:0;border-radius:0}#content{margin-left:0;padding:0 12px 20px}.g3,.g3b,.g3c,.kpis{grid-template-columns:1fr}.hero h1{font-size:28px}.hero{flex-direction:column}.scene{width:100%;opacity:.5}}
+
+table.compact th,table.compact td{white-space:normal;padding:7px 8px;font-size:12.5px}
+table.compact td.n,table.compact th.n{white-space:nowrap}
+.pill{white-space:nowrap}
+
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}
+.formgrid label{display:flex;flex-direction:column;font-size:13px;gap:4px;color:#14203a;font-weight:600}
+.formgrid input,.formgrid select{font:inherit;font-weight:normal;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.formgrid .full{grid-column:1/-1}
+
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="logo">
+    <svg viewBox="0 0 100 80" width="86" height="70" aria-hidden="true">
+      <path d="M18 34a32 30 0 0 1 64 0z" fill="#f5b800"/><rect x="12" y="34" width="76" height="7" rx="3" fill="#f5b800"/>
+      <rect x="44" y="8" width="12" height="26" fill="#d99a00"/>
+      <g fill="none" stroke="#f5b800" stroke-width="4"><rect x="20" y="48" width="18" height="26"/><rect x="62" y="48" width="18" height="26"/><path d="M20 61h18M62 61h18M50 46v28"/></g>
+    </svg>
+    <b>BuildTrack</b><span>Analytics</span>
+  </div>
+  <nav id="nav">
+    <button class="active" data-view="overview"><i>⌂</i>Overview</button>
+    <button data-view="projects"><i>▤</i>Projects</button>
+    <button data-view="timeline"><i>☰</i>Timeline (Gantt)</button>
+    <button data-view="budget"><i>₹</i>Budget &amp; Costs</button>
+    <button data-view="site"><i>▲</i>Site Progress</button>
+    <button data-view="resources"><i>⚇</i>Resources</button>
+    <button data-view="contractors"><i>☻</i>Contractors</button>
+    <button data-view="reports"><i>▣</i>Reports</button>
+    <button data-view="entry"><i>＋</i>Add Data</button>
+    <button data-view="settings"><i>⚙</i>Settings</button>
+  </nav>
+  <div class="updated"><span class="dot"></span><div>Status date<br><b id="statusDate">-</b></div></div>
+</aside>
+
+<div id="content">
+  <header class="hero">
+    <svg class="scene" viewBox="0 0 700 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2f55" stop-opacity="0"/><stop offset="1" stop-color="#f09a3a" stop-opacity=".55"/></linearGradient></defs>
+      <rect width="700" height="220" fill="url(#sky)"/>
+      <g fill="#0c1424" opacity=".92">
+        <rect x="360" y="120" width="170" height="100"/><rect x="545" y="90" width="120" height="130"/><rect x="300" y="160" width="70" height="60"/>
+      </g>
+      <g stroke="#f5b800" stroke-width="3" fill="none" opacity=".95">
+        <path d="M470 220V30M486 220V30M470 50l16 16M470 80l16 16M470 110l16 16M470 140l16 16M470 170l16 16"/>
+        <path d="M330 38h300M330 38l140-22 60 22M600 38v40"/><rect x="596" y="78" width="8" height="12" fill="#f5b800"/>
+      </g>
+      <g stroke="#2a3b5e" stroke-width="2"><path d="M375 140h140M375 160h140M375 180h140M560 110h90M560 130h90M560 150h90"/></g>
+    </svg>
+    <div class="hero-text">
+      <h1>Construction Project<br>Tracking Dashboard</h1>
+      <p>Plan <i>•</i> Monitor <i>•</i> Deliver</p>
+    </div>
+    <div class="hero-filters">
+      <select id="projectFilter" aria-label="Project filter"><option value="all">All Projects</option></select>
+      <div class="range" id="range">-</div>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="toast"></div>
+<script>
+window.__DATA = {"statusDate": "2026-11-27", "projects": [{"ProjectID": "P01", "ProjectName": "Skyline Residential Tower", "Location": "Noida", "TotalBudget": 180000000, "StartDate": "2026-01-05", "EndDate": "2027-06-30", "ProjectManager": "Rohit Verma", "Latitude": 28.5355, "Longitude": 77.391}, {"ProjectID": "P02", "ProjectName": "Metro Mall Phase-2", "Location": "Gurugram", "TotalBudget": 120000000, "StartDate": "2026-02-02", "EndDate": "2027-03-31", "ProjectManager": "Neha Kapoor", "Latitude": 28.4595, "Longitude": 77.0266}, {"ProjectID": "P03", "ProjectName": "Greenfield Warehouse Hub", "Location": "Ghaziabad", "TotalBudget": 65000000, "StartDate": "2026-03-02", "EndDate": "2026-12-31", "ProjectManager": "Amit Sharma", "Latitude": 28.6692, "Longitude": 77.4538}, {"ProjectID": "P04", "ProjectName": "City Hospital Annexe", "Location": "Lucknow", "TotalBudget": 90000000, "StartDate": "2026-04-06", "EndDate": "2027-05-15", "ProjectManager": "Priya Singh", "Latitude": 26.8467, "Longitude": 80.9462}, {"ProjectID": "P05", "ProjectName": "Highway Link Road", "Location": "Meerut", "TotalBudget": 150000000, "StartDate": "2025-11-03", "EndDate": "2026-09-15", "ProjectManager": "Sanjay Gupta", "Latitude": 28.9845, "Longitude": 77.7064}, {"ProjectID": "P06", "ProjectName": "Riverside Bridge", "Location": "Agra", "TotalBudget": 85000000, "StartDate": "2025-12-01", "EndDate": "2026-08-31", "ProjectManager": "Kavita Rao", "Latitude": 27.1767, "Longitude": 78.0081}, {"ProjectID": "P07", "ProjectName": "Tech Park Block-B", "Location": "Noida", "TotalBudget": 110000000, "StartDate": "2026-05-04", "EndDate": "2027-08-31", "ProjectManager": "Vikram Joshi", "Latitude": 28.57, "Longitude": 77.32}, {"ProjectID": "P08", "ProjectName": "Community School Complex", "Location": "Kanpur", "TotalBudget": 45000000, "StartDate": "2026-06-01", "EndDate": "2027-02-28", "ProjectManager": "Anita Desai", "Latitude": 26.4499, "Longitude": 80.3319}], "tasks": [{"TaskID": "T001", "ProjectID": "P01", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-01-05", "PlannedFinish": "2026-01-18", "ActualStart": "2026-01-05", "ActualFinish": null, "PercentComplete": 0.3, "PlannedCost": 4140000, "ActualCost": 50, "Status": "Delayed"}, {"TaskID": "T002", "ProjectID": "P01", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-01-18", "PlannedFinish": "2026-02-01", "ActualStart": "2026-01-18", "ActualFinish": "2026-01-29", "PercentComplete": 1, "PlannedCost": 4140000, "ActualCost": 4436000, "Status": "Completed"}, {"TaskID": "T003", "ProjectID": "P01", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-02-01", "PlannedFinish": "2026-03-13", "ActualStart": "2026-02-01", "ActualFinish": "2026-03-23", "PercentComplete": 1, "PlannedCost": 12420000, "ActualCost": 13259000, "Status": "Completed"}, {"TaskID": "T004", "ProjectID": "P01", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-03-13", "PlannedFinish": "2026-04-23", "ActualStart": "2026-03-14", "ActualFinish": "2026-05-13", "PercentComplete": 1, "PlannedCost": 12420000, "ActualCost": 13671000, "Status": "Completed"}, {"TaskID": "T005", "ProjectID": "P01", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-04-23", "PlannedFinish": "2026-07-13", "ActualStart": "2026-04-24", "ActualFinish": "2026-08-07", "PercentComplete": 1, "PlannedCost": 24840000, "ActualCost": 29329000, "Status": "Completed"}, {"TaskID": "T006", "ProjectID": "P01", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-07-13", "PlannedFinish": "2026-10-02", "ActualStart": "2026-07-16", "ActualFinish": "2026-10-18", "PercentComplete": 1, "PlannedCost": 24840000, "ActualCost": 28821000, "Status": "Completed"}, {"TaskID": "T007", "ProjectID": "P01", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-02", "PlannedFinish": "2026-11-12", "ActualStart": "2026-10-08", "ActualFinish": null, "PercentComplete": 0.96, "PlannedCost": 12420000, "ActualCost": 12116000, "Status": "Delayed"}, {"TaskID": "T008", "ProjectID": "P01", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-11-12", "PlannedFinish": "2026-12-22", "ActualStart": "2026-11-13", "ActualFinish": null, "PercentComplete": 0.37, "PlannedCost": 12420000, "ActualCost": 4593000, "Status": "In Progress"}, {"TaskID": "T009", "ProjectID": "P01", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-12-22", "PlannedFinish": "2027-01-18", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 8280000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T010", "ProjectID": "P01", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-01-18", "PlannedFinish": "2027-02-14", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.5, "PlannedCost": 8280000, "ActualCost": 1000000, "Status": "In Progress"}, {"TaskID": "T011", "ProjectID": "P01", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-02-14", "PlannedFinish": "2027-04-23", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 20700000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T012", "ProjectID": "P01", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-04-23", "PlannedFinish": "2027-06-30", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 20700000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T013", "ProjectID": "P02", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-02-02", "PlannedFinish": "2026-02-12", "ActualStart": "2026-02-07", "ActualFinish": "2026-02-23", "PercentComplete": 1, "PlannedCost": 2760000, "ActualCost": 2881000, "Status": "Completed"}, {"TaskID": "T014", "ProjectID": "P02", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-02-12", "PlannedFinish": "2026-02-23", "ActualStart": "2026-02-15", "ActualFinish": "2026-02-22", "PercentComplete": 1, "PlannedCost": 2760000, "ActualCost": 2885000, "Status": "Completed"}, {"TaskID": "T015", "ProjectID": "P02", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-02-23", "PlannedFinish": "2026-03-26", "ActualStart": "2026-02-27", "ActualFinish": "2026-04-03", "PercentComplete": 1, "PlannedCost": 8280000, "ActualCost": 9345000, "Status": "Completed"}, {"TaskID": "T016", "ProjectID": "P02", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-03-26", "PlannedFinish": "2026-04-27", "ActualStart": "2026-03-26", "ActualFinish": "2026-05-01", "PercentComplete": 1, "PlannedCost": 8280000, "ActualCost": 9527000, "Status": "Completed"}, {"TaskID": "T017", "ProjectID": "P02", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-04-27", "PlannedFinish": "2026-06-29", "ActualStart": "2026-05-03", "ActualFinish": "2026-08-06", "PercentComplete": 1, "PlannedCost": 16560000, "ActualCost": 19088000, "Status": "Completed"}, {"TaskID": "T018", "ProjectID": "P02", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-06-29", "PlannedFinish": "2026-09-01", "ActualStart": "2026-07-01", "ActualFinish": "2026-10-10", "PercentComplete": 1, "PlannedCost": 16560000, "ActualCost": 19527000, "Status": "Completed"}, {"TaskID": "T019", "ProjectID": "P02", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-09-01", "PlannedFinish": "2026-10-02", "ActualStart": "2026-09-02", "ActualFinish": "2026-10-10", "PercentComplete": 1, "PlannedCost": 8280000, "ActualCost": 7997000, "Status": "Completed"}, {"TaskID": "T020", "ProjectID": "P02", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-02", "PlannedFinish": "2026-11-03", "ActualStart": "2026-10-07", "ActualFinish": "2026-11-02", "PercentComplete": 1, "PlannedCost": 8280000, "ActualCost": 8203000, "Status": "Completed"}, {"TaskID": "T021", "ProjectID": "P02", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-11-03", "PlannedFinish": "2026-11-24", "ActualStart": "2026-11-08", "ActualFinish": null, "PercentComplete": 0.83, "PlannedCost": 5520000, "ActualCost": 4733000, "Status": "Delayed"}, {"TaskID": "T022", "ProjectID": "P02", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-11-24", "PlannedFinish": "2026-12-15", "ActualStart": "2026-11-26", "ActualFinish": null, "PercentComplete": 0.12, "PlannedCost": 5520000, "ActualCost": 737000, "Status": "In Progress"}, {"TaskID": "T023", "ProjectID": "P02", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-12-15", "PlannedFinish": "2027-02-06", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 13800000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T024", "ProjectID": "P02", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-02-06", "PlannedFinish": "2027-03-31", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 13800000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T025", "ProjectID": "P03", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-03-02", "PlannedFinish": "2026-03-09", "ActualStart": "2026-03-03", "ActualFinish": "2026-03-07", "PercentComplete": 1, "PlannedCost": 1495000, "ActualCost": 1602000, "Status": "Completed"}, {"TaskID": "T026", "ProjectID": "P03", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-03-09", "PlannedFinish": "2026-03-17", "ActualStart": "2026-03-09", "ActualFinish": "2026-03-21", "PercentComplete": 1, "PlannedCost": 1495000, "ActualCost": 1609000, "Status": "Completed"}, {"TaskID": "T027", "ProjectID": "P03", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-03-17", "PlannedFinish": "2026-04-09", "ActualStart": "2026-03-22", "ActualFinish": "2026-04-16", "PercentComplete": 1, "PlannedCost": 4485000, "ActualCost": 4879000, "Status": "Completed"}, {"TaskID": "T028", "ProjectID": "P03", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-04-09", "PlannedFinish": "2026-05-01", "ActualStart": "2026-04-14", "ActualFinish": "2026-05-12", "PercentComplete": 1, "PlannedCost": 4485000, "ActualCost": 4844000, "Status": "Completed"}, {"TaskID": "T029", "ProjectID": "P03", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-05-01", "PlannedFinish": "2026-06-16", "ActualStart": "2026-05-06", "ActualFinish": "2026-06-19", "PercentComplete": 1, "PlannedCost": 8970000, "ActualCost": 10678000, "Status": "Completed"}, {"TaskID": "T030", "ProjectID": "P03", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-06-16", "PlannedFinish": "2026-08-01", "ActualStart": "2026-06-20", "ActualFinish": "2026-08-06", "PercentComplete": 1, "PlannedCost": 8970000, "ActualCost": 10121000, "Status": "Completed"}, {"TaskID": "T031", "ProjectID": "P03", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-08-01", "PlannedFinish": "2026-08-23", "ActualStart": "2026-08-03", "ActualFinish": "2026-08-21", "PercentComplete": 1, "PlannedCost": 4485000, "ActualCost": 4481000, "Status": "Completed"}, {"TaskID": "T032", "ProjectID": "P03", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-08-23", "PlannedFinish": "2026-09-15", "ActualStart": "2026-08-27", "ActualFinish": "2026-09-27", "PercentComplete": 1, "PlannedCost": 4485000, "ActualCost": 4215000, "Status": "Completed"}, {"TaskID": "T033", "ProjectID": "P03", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-09-15", "PlannedFinish": "2026-09-30", "ActualStart": "2026-09-15", "ActualFinish": "2026-10-06", "PercentComplete": 1, "PlannedCost": 2990000, "ActualCost": 3112000, "Status": "Completed"}, {"TaskID": "T034", "ProjectID": "P03", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-09-30", "PlannedFinish": "2026-10-16", "ActualStart": "2026-10-05", "ActualFinish": null, "PercentComplete": 0.83, "PlannedCost": 2990000, "ActualCost": 2610000, "Status": "Delayed"}, {"TaskID": "T035", "ProjectID": "P03", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-10-16", "PlannedFinish": "2026-11-23", "ActualStart": "2026-10-19", "ActualFinish": null, "PercentComplete": 0.88, "PlannedCost": 7475000, "ActualCost": 6707000, "Status": "Delayed"}, {"TaskID": "T036", "ProjectID": "P03", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-11-23", "PlannedFinish": "2026-12-31", "ActualStart": "2026-11-25", "ActualFinish": null, "PercentComplete": 0.1, "PlannedCost": 7475000, "ActualCost": 791000, "Status": "In Progress"}, {"TaskID": "T037", "ProjectID": "P04", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-04-06", "PlannedFinish": "2026-04-16", "ActualStart": "2026-04-06", "ActualFinish": "2026-04-16", "PercentComplete": 1, "PlannedCost": 2070000, "ActualCost": 2192000, "Status": "Completed"}, {"TaskID": "T038", "ProjectID": "P04", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-04-16", "PlannedFinish": "2026-04-26", "ActualStart": "2026-04-18", "ActualFinish": "2026-04-27", "PercentComplete": 1, "PlannedCost": 2070000, "ActualCost": 2190000, "Status": "Completed"}, {"TaskID": "T039", "ProjectID": "P04", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-04-26", "PlannedFinish": "2026-05-26", "ActualStart": "2026-04-28", "ActualFinish": "2026-06-05", "PercentComplete": 1, "PlannedCost": 6210000, "ActualCost": 7060000, "Status": "Completed"}, {"TaskID": "T040", "ProjectID": "P04", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-05-26", "PlannedFinish": "2026-06-25", "ActualStart": "2026-05-31", "ActualFinish": "2026-06-30", "PercentComplete": 1, "PlannedCost": 6210000, "ActualCost": 7283000, "Status": "Completed"}, {"TaskID": "T041", "ProjectID": "P04", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-06-25", "PlannedFinish": "2026-08-25", "ActualStart": "2026-06-29", "ActualFinish": "2026-09-07", "PercentComplete": 1, "PlannedCost": 12420000, "ActualCost": 14289000, "Status": "Completed"}, {"TaskID": "T042", "ProjectID": "P04", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-08-25", "PlannedFinish": "2026-10-25", "ActualStart": "2026-08-27", "ActualFinish": null, "PercentComplete": 0.85, "PlannedCost": 12420000, "ActualCost": 12555000, "Status": "Delayed"}, {"TaskID": "T043", "ProjectID": "P04", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-25", "PlannedFinish": "2026-11-24", "ActualStart": "2026-10-26", "ActualFinish": null, "PercentComplete": 0.95, "PlannedCost": 6210000, "ActualCost": 5581000, "Status": "Delayed"}, {"TaskID": "T044", "ProjectID": "P04", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-11-24", "PlannedFinish": "2026-12-24", "ActualStart": "2026-11-28", "ActualFinish": null, "PercentComplete": 0.1, "PlannedCost": 6210000, "ActualCost": 636000, "Status": "In Progress"}, {"TaskID": "T045", "ProjectID": "P04", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-12-24", "PlannedFinish": "2027-01-13", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 4140000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T046", "ProjectID": "P04", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-01-13", "PlannedFinish": "2027-02-03", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 4140000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T047", "ProjectID": "P04", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-02-03", "PlannedFinish": "2027-03-25", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 10350000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T048", "ProjectID": "P04", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-03-25", "PlannedFinish": "2027-05-15", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 10350000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T049", "ProjectID": "P05", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-11-03", "PlannedFinish": "2025-11-10", "ActualStart": "2025-11-04", "ActualFinish": "2025-11-13", "PercentComplete": 1, "PlannedCost": 3450000, "ActualCost": 3704000, "Status": "Completed"}, {"TaskID": "T050", "ProjectID": "P05", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-11-10", "PlannedFinish": "2025-11-18", "ActualStart": "2025-11-10", "ActualFinish": "2025-11-30", "PercentComplete": 1, "PlannedCost": 3450000, "ActualCost": 3701000, "Status": "Completed"}, {"TaskID": "T051", "ProjectID": "P05", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2025-11-18", "PlannedFinish": "2025-12-12", "ActualStart": "2025-11-22", "ActualFinish": "2025-12-13", "PercentComplete": 1, "PlannedCost": 10350000, "ActualCost": 11161000, "Status": "Completed"}, {"TaskID": "T052", "ProjectID": "P05", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2025-12-12", "PlannedFinish": "2026-01-05", "ActualStart": "2025-12-16", "ActualFinish": "2026-01-07", "PercentComplete": 1, "PlannedCost": 10350000, "ActualCost": 11320000, "Status": "Completed"}, {"TaskID": "T053", "ProjectID": "P05", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-01-05", "PlannedFinish": "2026-02-21", "ActualStart": "2026-01-08", "ActualFinish": "2026-02-21", "PercentComplete": 1, "PlannedCost": 20700000, "ActualCost": 23029000, "Status": "Completed"}, {"TaskID": "T054", "ProjectID": "P05", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-02-21", "PlannedFinish": "2026-04-10", "ActualStart": "2026-02-27", "ActualFinish": "2026-05-04", "PercentComplete": 1, "PlannedCost": 20700000, "ActualCost": 24432000, "Status": "Completed"}, {"TaskID": "T055", "ProjectID": "P05", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-04-10", "PlannedFinish": "2026-05-03", "ActualStart": "2026-04-12", "ActualFinish": "2026-04-29", "PercentComplete": 1, "PlannedCost": 10350000, "ActualCost": 9740000, "Status": "Completed"}, {"TaskID": "T056", "ProjectID": "P05", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-05-03", "PlannedFinish": "2026-05-27", "ActualStart": "2026-05-05", "ActualFinish": "2026-06-07", "PercentComplete": 1, "PlannedCost": 10350000, "ActualCost": 10548000, "Status": "Completed"}, {"TaskID": "T057", "ProjectID": "P05", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-05-27", "PlannedFinish": "2026-06-12", "ActualStart": "2026-05-28", "ActualFinish": "2026-06-17", "PercentComplete": 1, "PlannedCost": 6900000, "ActualCost": 7394000, "Status": "Completed"}, {"TaskID": "T058", "ProjectID": "P05", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-06-12", "PlannedFinish": "2026-06-28", "ActualStart": "2026-06-16", "ActualFinish": "2026-07-11", "PercentComplete": 1, "PlannedCost": 6900000, "ActualCost": 7116000, "Status": "Completed"}, {"TaskID": "T059", "ProjectID": "P05", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-06-28", "PlannedFinish": "2026-08-06", "ActualStart": "2026-06-28", "ActualFinish": "2026-08-15", "PercentComplete": 1, "PlannedCost": 17250000, "ActualCost": 17495000, "Status": "Completed"}, {"TaskID": "T060", "ProjectID": "P05", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-08-06", "PlannedFinish": "2026-09-15", "ActualStart": "2026-08-07", "ActualFinish": "2026-09-23", "PercentComplete": 1, "PlannedCost": 17250000, "ActualCost": 17507000, "Status": "Completed"}, {"TaskID": "T061", "ProjectID": "P06", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-12-01", "PlannedFinish": "2025-12-07", "ActualStart": "2025-12-03", "ActualFinish": "2025-12-05", "PercentComplete": 1, "PlannedCost": 1955000, "ActualCost": 1964000, "Status": "Completed"}, {"TaskID": "T062", "ProjectID": "P06", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-12-07", "PlannedFinish": "2025-12-14", "ActualStart": "2025-12-12", "ActualFinish": "2025-12-13", "PercentComplete": 1, "PlannedCost": 1955000, "ActualCost": 2041000, "Status": "Completed"}, {"TaskID": "T063", "ProjectID": "P06", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2025-12-14", "PlannedFinish": "2026-01-04", "ActualStart": "2025-12-19", "ActualFinish": "2026-01-16", "PercentComplete": 1, "PlannedCost": 5865000, "ActualCost": 6400000, "Status": "Completed"}, {"TaskID": "T064", "ProjectID": "P06", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-01-04", "PlannedFinish": "2026-01-24", "ActualStart": "2026-01-07", "ActualFinish": "2026-01-27", "PercentComplete": 1, "PlannedCost": 5865000, "ActualCost": 6302000, "Status": "Completed"}, {"TaskID": "T065", "ProjectID": "P06", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-01-24", "PlannedFinish": "2026-03-06", "ActualStart": "2026-01-26", "ActualFinish": "2026-03-26", "PercentComplete": 1, "PlannedCost": 11730000, "ActualCost": 13579000, "Status": "Completed"}, {"TaskID": "T066", "ProjectID": "P06", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-03-06", "PlannedFinish": "2026-04-16", "ActualStart": "2026-03-11", "ActualFinish": "2026-04-22", "PercentComplete": 1, "PlannedCost": 11730000, "ActualCost": 13414000, "Status": "Completed"}, {"TaskID": "T067", "ProjectID": "P06", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-04-16", "PlannedFinish": "2026-05-06", "ActualStart": "2026-04-21", "ActualFinish": "2026-05-06", "PercentComplete": 1, "PlannedCost": 5865000, "ActualCost": 5495000, "Status": "Completed"}, {"TaskID": "T068", "ProjectID": "P06", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-05-06", "PlannedFinish": "2026-05-27", "ActualStart": "2026-05-12", "ActualFinish": "2026-05-27", "PercentComplete": 1, "PlannedCost": 5865000, "ActualCost": 5603000, "Status": "Completed"}, {"TaskID": "T069", "ProjectID": "P06", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-05-27", "PlannedFinish": "2026-06-10", "ActualStart": "2026-05-30", "ActualFinish": "2026-06-09", "PercentComplete": 1, "PlannedCost": 3910000, "ActualCost": 4081000, "Status": "Completed"}, {"TaskID": "T070", "ProjectID": "P06", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-06-10", "PlannedFinish": "2026-06-23", "ActualStart": "2026-06-13", "ActualFinish": "2026-06-22", "PercentComplete": 1, "PlannedCost": 3910000, "ActualCost": 4277000, "Status": "Completed"}, {"TaskID": "T071", "ProjectID": "P06", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-06-23", "PlannedFinish": "2026-07-27", "ActualStart": "2026-06-26", "ActualFinish": "2026-07-27", "PercentComplete": 1, "PlannedCost": 9775000, "ActualCost": 9429000, "Status": "Completed"}, {"TaskID": "T072", "ProjectID": "P06", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-07-27", "PlannedFinish": "2026-08-31", "ActualStart": "2026-08-02", "ActualFinish": "2026-08-28", "PercentComplete": 1, "PlannedCost": 9775000, "ActualCost": 10336000, "Status": "Completed"}, {"TaskID": "T073", "ProjectID": "P07", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-05-04", "PlannedFinish": "2026-05-16", "ActualStart": "2026-05-10", "ActualFinish": "2026-05-20", "PercentComplete": 1, "PlannedCost": 2530000, "ActualCost": 2543000, "Status": "Completed"}, {"TaskID": "T074", "ProjectID": "P07", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-05-16", "PlannedFinish": "2026-05-28", "ActualStart": "2026-05-17", "ActualFinish": "2026-05-29", "PercentComplete": 1, "PlannedCost": 2530000, "ActualCost": 2670000, "Status": "Completed"}, {"TaskID": "T075", "ProjectID": "P07", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-05-28", "PlannedFinish": "2026-07-03", "ActualStart": "2026-05-29", "ActualFinish": "2026-07-12", "PercentComplete": 1, "PlannedCost": 7590000, "ActualCost": 8078000, "Status": "Completed"}, {"TaskID": "T076", "ProjectID": "P07", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-07-03", "PlannedFinish": "2026-08-08", "ActualStart": "2026-07-09", "ActualFinish": "2026-09-16", "PercentComplete": 1, "PlannedCost": 7590000, "ActualCost": 8231000, "Status": "Completed"}, {"TaskID": "T077", "ProjectID": "P07", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-08-08", "PlannedFinish": "2026-10-20", "ActualStart": "2026-08-13", "ActualFinish": null, "PercentComplete": 0.77, "PlannedCost": 15180000, "ActualCost": 14057000, "Status": "Delayed"}, {"TaskID": "T078", "ProjectID": "P07", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-10-20", "PlannedFinish": "2027-01-01", "ActualStart": "2026-10-24", "ActualFinish": null, "PercentComplete": 0.45, "PlannedCost": 15180000, "ActualCost": 7983000, "Status": "In Progress"}, {"TaskID": "T079", "ProjectID": "P07", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2027-01-01", "PlannedFinish": "2027-02-06", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 7590000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T080", "ProjectID": "P07", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2027-02-06", "PlannedFinish": "2027-03-14", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 7590000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T081", "ProjectID": "P07", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-03-14", "PlannedFinish": "2027-04-07", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 5060000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T082", "ProjectID": "P07", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-04-07", "PlannedFinish": "2027-05-02", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 5060000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T083", "ProjectID": "P07", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-05-02", "PlannedFinish": "2027-07-01", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 12650000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T084", "ProjectID": "P07", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-07-01", "PlannedFinish": "2027-08-31", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 12650000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T085", "ProjectID": "P08", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-06-01", "PlannedFinish": "2026-06-07", "ActualStart": "2026-06-07", "ActualFinish": "2026-06-19", "PercentComplete": 1, "PlannedCost": 1035000, "ActualCost": 1109000, "Status": "Completed"}, {"TaskID": "T086", "ProjectID": "P08", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-06-07", "PlannedFinish": "2026-06-14", "ActualStart": "2026-06-12", "ActualFinish": "2026-06-22", "PercentComplete": 1, "PlannedCost": 1035000, "ActualCost": 1117000, "Status": "Completed"}, {"TaskID": "T087", "ProjectID": "P08", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-06-14", "PlannedFinish": "2026-07-05", "ActualStart": "2026-06-18", "ActualFinish": "2026-07-11", "PercentComplete": 1, "PlannedCost": 3105000, "ActualCost": 3596000, "Status": "Completed"}, {"TaskID": "T088", "ProjectID": "P08", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-07-05", "PlannedFinish": "2026-07-25", "ActualStart": "2026-07-09", "ActualFinish": "2026-07-24", "PercentComplete": 1, "PlannedCost": 3105000, "ActualCost": 3450000, "Status": "Completed"}, {"TaskID": "T089", "ProjectID": "P08", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-07-25", "PlannedFinish": "2026-09-04", "ActualStart": "2026-07-29", "ActualFinish": "2026-09-16", "PercentComplete": 1, "PlannedCost": 6210000, "ActualCost": 7350000, "Status": "Completed"}, {"TaskID": "T090", "ProjectID": "P08", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-09-04", "PlannedFinish": "2026-10-15", "ActualStart": "2026-09-09", "ActualFinish": null, "PercentComplete": 0.77, "PlannedCost": 6210000, "ActualCost": 5618000, "Status": "Delayed"}, {"TaskID": "T091", "ProjectID": "P08", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-15", "PlannedFinish": "2026-11-04", "ActualStart": "2026-10-18", "ActualFinish": null, "PercentComplete": 0.91, "PlannedCost": 3105000, "ActualCost": 2667000, "Status": "Delayed"}, {"TaskID": "T092", "ProjectID": "P08", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-11-04", "PlannedFinish": "2026-11-24", "ActualStart": "2026-11-07", "ActualFinish": "2026-12-01", "PercentComplete": 1, "PlannedCost": 3105000, "ActualCost": 3173000, "Status": "Completed"}, {"TaskID": "T093", "ProjectID": "P08", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-11-24", "PlannedFinish": "2026-12-08", "ActualStart": "2026-11-24", "ActualFinish": null, "PercentComplete": 0.2, "PlannedCost": 2070000, "ActualCost": 437000, "Status": "In Progress"}, {"TaskID": "T094", "ProjectID": "P08", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-12-08", "PlannedFinish": "2026-12-22", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 2070000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T095", "ProjectID": "P08", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-12-22", "PlannedFinish": "2027-01-25", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 5175000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T096", "ProjectID": "P08", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-01-25", "PlannedFinish": "2027-02-28", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0, "PlannedCost": 5175000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T097", "ProjectID": "P01", "TaskName": "Test Task", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-12-01", "PlannedFinish": "2026-12-10", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.4, "PlannedCost": 500000, "ActualCost": 200000, "Status": "In Progress"}], "contractors": [{"ContractorID": "C01", "ContractorName": "Shakti Civil Works", "Trade": "Civil", "QualityRating": 4.2}, {"ContractorID": "C02", "ContractorName": "BuildRight Infra", "Trade": "Civil", "QualityRating": 3.6}, {"ContractorID": "C03", "ContractorName": "PowerGrid Electricals", "Trade": "Electrical", "QualityRating": 4.5}, {"ContractorID": "C04", "ContractorName": "AquaFlow Plumbing", "Trade": "Plumbing", "QualityRating": 3.8}, {"ContractorID": "C05", "ContractorName": "SteelCraft Structures", "Trade": "Structural", "QualityRating": 3.3}, {"ContractorID": "C06", "ContractorName": "FinishPro Interiors", "Trade": "Finishing", "QualityRating": 4}], "progress": [{"ProjectID": "P01", "MonthEnd": "2026-01-31", "PlannedCumPct": 0.0041, "ActualCumPct": 0.0039}, {"ProjectID": "P01", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.0114, "ActualCumPct": 0.0107}, {"ProjectID": "P01", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.025, "ActualCumPct": 0.0237}, {"ProjectID": "P01", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0474, "ActualCumPct": 0.0432}, {"ProjectID": "P01", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.0855, "ActualCumPct": 0.0802}, {"ProjectID": "P01", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.1437, "ActualCumPct": 0.1327}, {"ProjectID": "P01", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.2326, "ActualCumPct": 0.22}, {"ProjectID": "P01", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.3522, "ActualCumPct": 0.3315}, {"ProjectID": "P01", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.4883, "ActualCumPct": 0.4607}, {"ProjectID": "P01", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.6305, "ActualCumPct": 0.5936}, {"ProjectID": "P01", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.7501, "ActualCumPct": 0.6911}, {"ProjectID": "P01", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.8441, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.9081, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.9456, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-03-31", "PlannedCumPct": 0.9713, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-04-30", "PlannedCumPct": 0.9861, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-05-31", "PlannedCumPct": 0.995, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-06-30", "PlannedCumPct": 1, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.0057, "ActualCumPct": 0.0051}, {"ProjectID": "P02", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.0189, "ActualCumPct": 0.0164}, {"ProjectID": "P02", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0442, "ActualCumPct": 0.0395}, {"ProjectID": "P02", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.094, "ActualCumPct": 0.0839}, {"ProjectID": "P02", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.1792, "ActualCumPct": 0.1559}, {"ProjectID": "P02", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.3166, "ActualCumPct": 0.2821}, {"ProjectID": "P02", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.494, "ActualCumPct": 0.434}, {"ProjectID": "P02", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.6676, "ActualCumPct": 0.5829}, {"ProjectID": "P02", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.8098, "ActualCumPct": 0.721}, {"ProjectID": "P02", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.8994, "ActualCumPct": 0.7828}, {"ProjectID": "P02", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.9523, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.9799, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.9927, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2027-03-31", "PlannedCumPct": 1, "ActualCumPct": null}, {"ProjectID": "P03", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.0106, "ActualCumPct": 0.01}, {"ProjectID": "P03", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0386, "ActualCumPct": 0.0366}, {"ProjectID": "P03", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.1099, "ActualCumPct": 0.1048}, {"ProjectID": "P03", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.2554, "ActualCumPct": 0.2488}, {"ProjectID": "P03", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.4917, "ActualCumPct": 0.4808}, {"ProjectID": "P03", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.7316, "ActualCumPct": 0.6961}, {"ProjectID": "P03", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.8831, "ActualCumPct": 0.8526}, {"ProjectID": "P03", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.9584, "ActualCumPct": 0.9164}, {"ProjectID": "P03", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.9882, "ActualCumPct": 0.9669}, {"ProjectID": "P03", "MonthEnd": "2026-12-31", "PlannedCumPct": 1, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0054, "ActualCumPct": 0.0049}, {"ProjectID": "P04", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.0192, "ActualCumPct": 0.0176}, {"ProjectID": "P04", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.0463, "ActualCumPct": 0.041}, {"ProjectID": "P04", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.101, "ActualCumPct": 0.0926}, {"ProjectID": "P04", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.2, "ActualCumPct": 0.1777}, {"ProjectID": "P04", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.348, "ActualCumPct": 0.319}, {"ProjectID": "P04", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.5376, "ActualCumPct": 0.4793}, {"ProjectID": "P04", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.712, "ActualCumPct": 0.6307}, {"ProjectID": "P04", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.8446, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.9245, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.9639, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-03-31", "PlannedCumPct": 0.9864, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-04-30", "PlannedCumPct": 0.997, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-05-31", "PlannedCumPct": 1, "ActualCumPct": null}, {"ProjectID": "P05", "MonthEnd": "2025-11-30", "PlannedCumPct": 0.009, "ActualCumPct": 0.0086}, {"ProjectID": "P05", "MonthEnd": "2025-12-31", "PlannedCumPct": 0.0343, "ActualCumPct": 0.0326}, {"ProjectID": "P05", "MonthEnd": "2026-01-31", "PlannedCumPct": 0.0958, "ActualCumPct": 0.091}, {"ProjectID": "P05", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.2107, "ActualCumPct": 0.2002}, {"ProjectID": "P05", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.4205, "ActualCumPct": 0.3995}, {"ProjectID": "P05", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.6552, "ActualCumPct": 0.6225}, {"ProjectID": "P05", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.8385, "ActualCumPct": 0.803}, {"ProjectID": "P05", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.9343, "ActualCumPct": 0.9058}, {"ProjectID": "P05", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.9783, "ActualCumPct": 0.9605}, {"ProjectID": "P05", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.9959, "ActualCumPct": 0.99}, {"ProjectID": "P05", "MonthEnd": "2026-09-30", "PlannedCumPct": 1, "ActualCumPct": 1}, {"ProjectID": "P06", "MonthEnd": "2025-12-31", "PlannedCumPct": 0.0133, "ActualCumPct": 0.0124}, {"ProjectID": "P06", "MonthEnd": "2026-01-31", "PlannedCumPct": 0.0532, "ActualCumPct": 0.0495}, {"ProjectID": "P06", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.1446, "ActualCumPct": 0.1344}, {"ProjectID": "P06", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.3513, "ActualCumPct": 0.3268}, {"ProjectID": "P06", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.6228, "ActualCumPct": 0.5792}, {"ProjectID": "P06", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.8407, "ActualCumPct": 0.7912}, {"ProjectID": "P06", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.9447, "ActualCumPct": 0.9071}, {"ProjectID": "P06", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.986, "ActualCumPct": 0.9664}, {"ProjectID": "P06", "MonthEnd": "2026-08-31", "PlannedCumPct": 1, "ActualCumPct": 1}, {"ProjectID": "P07", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.005, "ActualCumPct": 0.0049}, {"ProjectID": "P07", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.0149, "ActualCumPct": 0.0146}, {"ProjectID": "P07", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.0336, "ActualCumPct": 0.0323}, {"ProjectID": "P07", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.0672, "ActualCumPct": 0.0647}, {"ProjectID": "P07", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.1226, "ActualCumPct": 0.1185}, {"ProjectID": "P07", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.2135, "ActualCumPct": 0.2063}, {"ProjectID": "P07", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.3383, "ActualCumPct": 0.3255}, {"ProjectID": "P07", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.4948, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.6522, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.7719, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-03-31", "PlannedCumPct": 0.8677, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-04-30", "PlannedCumPct": 0.9269, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-05-31", "PlannedCumPct": 0.9631, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-06-30", "PlannedCumPct": 0.9828, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-07-31", "PlannedCumPct": 0.994, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-08-31", "PlannedCumPct": 1, "ActualCumPct": null}, {"ProjectID": "P08", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.0127, "ActualCumPct": 0.0117}, {"ProjectID": "P08", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.0516, "ActualCumPct": 0.0484}, {"ProjectID": "P08", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.1559, "ActualCumPct": 0.1491}, {"ProjectID": "P08", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.3637, "ActualCumPct": 0.3443}, {"ProjectID": "P08", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.6449, "ActualCumPct": 0.616}, {"ProjectID": "P08", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.8491, "ActualCumPct": 0.8018}, {"ProjectID": "P08", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.9504, "ActualCumPct": null}, {"ProjectID": "P08", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.988, "ActualCumPct": null}, {"ProjectID": "P08", "MonthEnd": "2027-02-28", "PlannedCumPct": 1, "ActualCumPct": null}], "resources": [{"ProjectID": "P01", "LabourPct": 71, "EquipmentPct": 80, "MachinesPct": 83}, {"ProjectID": "P02", "LabourPct": 88, "EquipmentPct": 55, "MachinesPct": 67}, {"ProjectID": "P03", "LabourPct": 71, "EquipmentPct": 68, "MachinesPct": 75}, {"ProjectID": "P04", "LabourPct": 87, "EquipmentPct": 75, "MachinesPct": 77}, {"ProjectID": "P07", "LabourPct": 76, "EquipmentPct": 83, "MachinesPct": 61}, {"ProjectID": "P08", "LabourPct": 78, "EquipmentPct": 85, "MachinesPct": 58}]};
+window.__SEED = {"statusDate": "2026-11-27", "projects": [{"ProjectID": "P01", "ProjectName": "Skyline Residential Tower", "Location": "Noida", "TotalBudget": 180000000, "StartDate": "2026-01-05", "EndDate": "2027-06-30", "ProjectManager": "Rohit Verma", "Latitude": 28.5355, "Longitude": 77.391}, {"ProjectID": "P02", "ProjectName": "Metro Mall Phase-2", "Location": "Gurugram", "TotalBudget": 120000000, "StartDate": "2026-02-02", "EndDate": "2027-03-31", "ProjectManager": "Neha Kapoor", "Latitude": 28.4595, "Longitude": 77.0266}, {"ProjectID": "P03", "ProjectName": "Greenfield Warehouse Hub", "Location": "Ghaziabad", "TotalBudget": 65000000, "StartDate": "2026-03-02", "EndDate": "2026-12-31", "ProjectManager": "Amit Sharma", "Latitude": 28.6692, "Longitude": 77.4538}, {"ProjectID": "P04", "ProjectName": "City Hospital Annexe", "Location": "Lucknow", "TotalBudget": 90000000, "StartDate": "2026-04-06", "EndDate": "2027-05-15", "ProjectManager": "Priya Singh", "Latitude": 26.8467, "Longitude": 80.9462}, {"ProjectID": "P05", "ProjectName": "Highway Link Road", "Location": "Meerut", "TotalBudget": 150000000, "StartDate": "2025-11-03", "EndDate": "2026-09-15", "ProjectManager": "Sanjay Gupta", "Latitude": 28.9845, "Longitude": 77.7064}, {"ProjectID": "P06", "ProjectName": "Riverside Bridge", "Location": "Agra", "TotalBudget": 85000000, "StartDate": "2025-12-01", "EndDate": "2026-08-31", "ProjectManager": "Kavita Rao", "Latitude": 27.1767, "Longitude": 78.0081}, {"ProjectID": "P07", "ProjectName": "Tech Park Block-B", "Location": "Noida", "TotalBudget": 110000000, "StartDate": "2026-05-04", "EndDate": "2027-08-31", "ProjectManager": "Vikram Joshi", "Latitude": 28.57, "Longitude": 77.32}, {"ProjectID": "P08", "ProjectName": "Community School Complex", "Location": "Kanpur", "TotalBudget": 45000000, "StartDate": "2026-06-01", "EndDate": "2027-02-28", "ProjectManager": "Anita Desai", "Latitude": 26.4499, "Longitude": 80.3319}], "tasks": [{"TaskID": "T001", "ProjectID": "P01", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-01-05", "PlannedFinish": "2026-01-18", "ActualStart": "2026-01-05", "ActualFinish": "2026-01-23", "PercentComplete": 1.0, "PlannedCost": 4140000, "ActualCost": 4196000, "Status": "Completed"}, {"TaskID": "T002", "ProjectID": "P01", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-01-18", "PlannedFinish": "2026-02-01", "ActualStart": "2026-01-18", "ActualFinish": "2026-01-29", "PercentComplete": 1.0, "PlannedCost": 4140000, "ActualCost": 4436000, "Status": "Completed"}, {"TaskID": "T003", "ProjectID": "P01", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-02-01", "PlannedFinish": "2026-03-13", "ActualStart": "2026-02-01", "ActualFinish": "2026-03-23", "PercentComplete": 1.0, "PlannedCost": 12420000, "ActualCost": 13259000, "Status": "Completed"}, {"TaskID": "T004", "ProjectID": "P01", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-03-13", "PlannedFinish": "2026-04-23", "ActualStart": "2026-03-14", "ActualFinish": "2026-05-13", "PercentComplete": 1.0, "PlannedCost": 12420000, "ActualCost": 13671000, "Status": "Completed"}, {"TaskID": "T005", "ProjectID": "P01", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-04-23", "PlannedFinish": "2026-07-13", "ActualStart": "2026-04-24", "ActualFinish": "2026-08-07", "PercentComplete": 1.0, "PlannedCost": 24840000, "ActualCost": 29329000, "Status": "Completed"}, {"TaskID": "T006", "ProjectID": "P01", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-07-13", "PlannedFinish": "2026-10-02", "ActualStart": "2026-07-16", "ActualFinish": "2026-10-18", "PercentComplete": 1.0, "PlannedCost": 24840000, "ActualCost": 28821000, "Status": "Completed"}, {"TaskID": "T007", "ProjectID": "P01", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-02", "PlannedFinish": "2026-11-12", "ActualStart": "2026-10-08", "ActualFinish": null, "PercentComplete": 0.96, "PlannedCost": 12420000, "ActualCost": 12116000, "Status": "Delayed"}, {"TaskID": "T008", "ProjectID": "P01", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-11-12", "PlannedFinish": "2026-12-22", "ActualStart": "2026-11-13", "ActualFinish": null, "PercentComplete": 0.37, "PlannedCost": 12420000, "ActualCost": 4593000, "Status": "In Progress"}, {"TaskID": "T009", "ProjectID": "P01", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-12-22", "PlannedFinish": "2027-01-18", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 8280000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T010", "ProjectID": "P01", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-01-18", "PlannedFinish": "2027-02-14", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 8280000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T011", "ProjectID": "P01", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-02-14", "PlannedFinish": "2027-04-23", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 20700000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T012", "ProjectID": "P01", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-04-23", "PlannedFinish": "2027-06-30", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 20700000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T013", "ProjectID": "P02", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-02-02", "PlannedFinish": "2026-02-12", "ActualStart": "2026-02-07", "ActualFinish": "2026-02-23", "PercentComplete": 1.0, "PlannedCost": 2760000, "ActualCost": 2881000, "Status": "Completed"}, {"TaskID": "T014", "ProjectID": "P02", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-02-12", "PlannedFinish": "2026-02-23", "ActualStart": "2026-02-15", "ActualFinish": "2026-02-22", "PercentComplete": 1.0, "PlannedCost": 2760000, "ActualCost": 2885000, "Status": "Completed"}, {"TaskID": "T015", "ProjectID": "P02", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-02-23", "PlannedFinish": "2026-03-26", "ActualStart": "2026-02-27", "ActualFinish": "2026-04-03", "PercentComplete": 1.0, "PlannedCost": 8280000, "ActualCost": 9345000, "Status": "Completed"}, {"TaskID": "T016", "ProjectID": "P02", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-03-26", "PlannedFinish": "2026-04-27", "ActualStart": "2026-03-26", "ActualFinish": "2026-05-01", "PercentComplete": 1.0, "PlannedCost": 8280000, "ActualCost": 9527000, "Status": "Completed"}, {"TaskID": "T017", "ProjectID": "P02", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-04-27", "PlannedFinish": "2026-06-29", "ActualStart": "2026-05-03", "ActualFinish": "2026-08-06", "PercentComplete": 1.0, "PlannedCost": 16560000, "ActualCost": 19088000, "Status": "Completed"}, {"TaskID": "T018", "ProjectID": "P02", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-06-29", "PlannedFinish": "2026-09-01", "ActualStart": "2026-07-01", "ActualFinish": "2026-10-10", "PercentComplete": 1.0, "PlannedCost": 16560000, "ActualCost": 19527000, "Status": "Completed"}, {"TaskID": "T019", "ProjectID": "P02", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-09-01", "PlannedFinish": "2026-10-02", "ActualStart": "2026-09-02", "ActualFinish": "2026-10-10", "PercentComplete": 1.0, "PlannedCost": 8280000, "ActualCost": 7997000, "Status": "Completed"}, {"TaskID": "T020", "ProjectID": "P02", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-02", "PlannedFinish": "2026-11-03", "ActualStart": "2026-10-07", "ActualFinish": "2026-11-02", "PercentComplete": 1.0, "PlannedCost": 8280000, "ActualCost": 8203000, "Status": "Completed"}, {"TaskID": "T021", "ProjectID": "P02", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-11-03", "PlannedFinish": "2026-11-24", "ActualStart": "2026-11-08", "ActualFinish": null, "PercentComplete": 0.83, "PlannedCost": 5520000, "ActualCost": 4733000, "Status": "Delayed"}, {"TaskID": "T022", "ProjectID": "P02", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-11-24", "PlannedFinish": "2026-12-15", "ActualStart": "2026-11-26", "ActualFinish": null, "PercentComplete": 0.12, "PlannedCost": 5520000, "ActualCost": 737000, "Status": "In Progress"}, {"TaskID": "T023", "ProjectID": "P02", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-12-15", "PlannedFinish": "2027-02-06", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 13800000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T024", "ProjectID": "P02", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-02-06", "PlannedFinish": "2027-03-31", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 13800000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T025", "ProjectID": "P03", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-03-02", "PlannedFinish": "2026-03-09", "ActualStart": "2026-03-03", "ActualFinish": "2026-03-07", "PercentComplete": 1.0, "PlannedCost": 1495000, "ActualCost": 1602000, "Status": "Completed"}, {"TaskID": "T026", "ProjectID": "P03", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-03-09", "PlannedFinish": "2026-03-17", "ActualStart": "2026-03-09", "ActualFinish": "2026-03-21", "PercentComplete": 1.0, "PlannedCost": 1495000, "ActualCost": 1609000, "Status": "Completed"}, {"TaskID": "T027", "ProjectID": "P03", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-03-17", "PlannedFinish": "2026-04-09", "ActualStart": "2026-03-22", "ActualFinish": "2026-04-16", "PercentComplete": 1.0, "PlannedCost": 4485000, "ActualCost": 4879000, "Status": "Completed"}, {"TaskID": "T028", "ProjectID": "P03", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-04-09", "PlannedFinish": "2026-05-01", "ActualStart": "2026-04-14", "ActualFinish": "2026-05-12", "PercentComplete": 1.0, "PlannedCost": 4485000, "ActualCost": 4844000, "Status": "Completed"}, {"TaskID": "T029", "ProjectID": "P03", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-05-01", "PlannedFinish": "2026-06-16", "ActualStart": "2026-05-06", "ActualFinish": "2026-06-19", "PercentComplete": 1.0, "PlannedCost": 8970000, "ActualCost": 10678000, "Status": "Completed"}, {"TaskID": "T030", "ProjectID": "P03", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-06-16", "PlannedFinish": "2026-08-01", "ActualStart": "2026-06-20", "ActualFinish": "2026-08-06", "PercentComplete": 1.0, "PlannedCost": 8970000, "ActualCost": 10121000, "Status": "Completed"}, {"TaskID": "T031", "ProjectID": "P03", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-08-01", "PlannedFinish": "2026-08-23", "ActualStart": "2026-08-03", "ActualFinish": "2026-08-21", "PercentComplete": 1.0, "PlannedCost": 4485000, "ActualCost": 4481000, "Status": "Completed"}, {"TaskID": "T032", "ProjectID": "P03", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-08-23", "PlannedFinish": "2026-09-15", "ActualStart": "2026-08-27", "ActualFinish": "2026-09-27", "PercentComplete": 1.0, "PlannedCost": 4485000, "ActualCost": 4215000, "Status": "Completed"}, {"TaskID": "T033", "ProjectID": "P03", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-09-15", "PlannedFinish": "2026-09-30", "ActualStart": "2026-09-15", "ActualFinish": "2026-10-06", "PercentComplete": 1.0, "PlannedCost": 2990000, "ActualCost": 3112000, "Status": "Completed"}, {"TaskID": "T034", "ProjectID": "P03", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-09-30", "PlannedFinish": "2026-10-16", "ActualStart": "2026-10-05", "ActualFinish": null, "PercentComplete": 0.83, "PlannedCost": 2990000, "ActualCost": 2610000, "Status": "Delayed"}, {"TaskID": "T035", "ProjectID": "P03", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-10-16", "PlannedFinish": "2026-11-23", "ActualStart": "2026-10-19", "ActualFinish": null, "PercentComplete": 0.88, "PlannedCost": 7475000, "ActualCost": 6707000, "Status": "Delayed"}, {"TaskID": "T036", "ProjectID": "P03", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-11-23", "PlannedFinish": "2026-12-31", "ActualStart": "2026-11-25", "ActualFinish": null, "PercentComplete": 0.1, "PlannedCost": 7475000, "ActualCost": 791000, "Status": "In Progress"}, {"TaskID": "T037", "ProjectID": "P04", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-04-06", "PlannedFinish": "2026-04-16", "ActualStart": "2026-04-06", "ActualFinish": "2026-04-16", "PercentComplete": 1.0, "PlannedCost": 2070000, "ActualCost": 2192000, "Status": "Completed"}, {"TaskID": "T038", "ProjectID": "P04", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-04-16", "PlannedFinish": "2026-04-26", "ActualStart": "2026-04-18", "ActualFinish": "2026-04-27", "PercentComplete": 1.0, "PlannedCost": 2070000, "ActualCost": 2190000, "Status": "Completed"}, {"TaskID": "T039", "ProjectID": "P04", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-04-26", "PlannedFinish": "2026-05-26", "ActualStart": "2026-04-28", "ActualFinish": "2026-06-05", "PercentComplete": 1.0, "PlannedCost": 6210000, "ActualCost": 7060000, "Status": "Completed"}, {"TaskID": "T040", "ProjectID": "P04", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-05-26", "PlannedFinish": "2026-06-25", "ActualStart": "2026-05-31", "ActualFinish": "2026-06-30", "PercentComplete": 1.0, "PlannedCost": 6210000, "ActualCost": 7283000, "Status": "Completed"}, {"TaskID": "T041", "ProjectID": "P04", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-06-25", "PlannedFinish": "2026-08-25", "ActualStart": "2026-06-29", "ActualFinish": "2026-09-07", "PercentComplete": 1.0, "PlannedCost": 12420000, "ActualCost": 14289000, "Status": "Completed"}, {"TaskID": "T042", "ProjectID": "P04", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-08-25", "PlannedFinish": "2026-10-25", "ActualStart": "2026-08-27", "ActualFinish": null, "PercentComplete": 0.85, "PlannedCost": 12420000, "ActualCost": 12555000, "Status": "Delayed"}, {"TaskID": "T043", "ProjectID": "P04", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-25", "PlannedFinish": "2026-11-24", "ActualStart": "2026-10-26", "ActualFinish": null, "PercentComplete": 0.95, "PlannedCost": 6210000, "ActualCost": 5581000, "Status": "Delayed"}, {"TaskID": "T044", "ProjectID": "P04", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-11-24", "PlannedFinish": "2026-12-24", "ActualStart": "2026-11-28", "ActualFinish": null, "PercentComplete": 0.1, "PlannedCost": 6210000, "ActualCost": 636000, "Status": "In Progress"}, {"TaskID": "T045", "ProjectID": "P04", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-12-24", "PlannedFinish": "2027-01-13", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 4140000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T046", "ProjectID": "P04", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-01-13", "PlannedFinish": "2027-02-03", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 4140000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T047", "ProjectID": "P04", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-02-03", "PlannedFinish": "2027-03-25", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 10350000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T048", "ProjectID": "P04", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-03-25", "PlannedFinish": "2027-05-15", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 10350000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T049", "ProjectID": "P05", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-11-03", "PlannedFinish": "2025-11-10", "ActualStart": "2025-11-04", "ActualFinish": "2025-11-13", "PercentComplete": 1.0, "PlannedCost": 3450000, "ActualCost": 3704000, "Status": "Completed"}, {"TaskID": "T050", "ProjectID": "P05", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-11-10", "PlannedFinish": "2025-11-18", "ActualStart": "2025-11-10", "ActualFinish": "2025-11-30", "PercentComplete": 1.0, "PlannedCost": 3450000, "ActualCost": 3701000, "Status": "Completed"}, {"TaskID": "T051", "ProjectID": "P05", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2025-11-18", "PlannedFinish": "2025-12-12", "ActualStart": "2025-11-22", "ActualFinish": "2025-12-13", "PercentComplete": 1.0, "PlannedCost": 10350000, "ActualCost": 11161000, "Status": "Completed"}, {"TaskID": "T052", "ProjectID": "P05", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2025-12-12", "PlannedFinish": "2026-01-05", "ActualStart": "2025-12-16", "ActualFinish": "2026-01-07", "PercentComplete": 1.0, "PlannedCost": 10350000, "ActualCost": 11320000, "Status": "Completed"}, {"TaskID": "T053", "ProjectID": "P05", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-01-05", "PlannedFinish": "2026-02-21", "ActualStart": "2026-01-08", "ActualFinish": "2026-02-21", "PercentComplete": 1.0, "PlannedCost": 20700000, "ActualCost": 23029000, "Status": "Completed"}, {"TaskID": "T054", "ProjectID": "P05", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-02-21", "PlannedFinish": "2026-04-10", "ActualStart": "2026-02-27", "ActualFinish": "2026-05-04", "PercentComplete": 1.0, "PlannedCost": 20700000, "ActualCost": 24432000, "Status": "Completed"}, {"TaskID": "T055", "ProjectID": "P05", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-04-10", "PlannedFinish": "2026-05-03", "ActualStart": "2026-04-12", "ActualFinish": "2026-04-29", "PercentComplete": 1.0, "PlannedCost": 10350000, "ActualCost": 9740000, "Status": "Completed"}, {"TaskID": "T056", "ProjectID": "P05", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-05-03", "PlannedFinish": "2026-05-27", "ActualStart": "2026-05-05", "ActualFinish": "2026-06-07", "PercentComplete": 1.0, "PlannedCost": 10350000, "ActualCost": 10548000, "Status": "Completed"}, {"TaskID": "T057", "ProjectID": "P05", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-05-27", "PlannedFinish": "2026-06-12", "ActualStart": "2026-05-28", "ActualFinish": "2026-06-17", "PercentComplete": 1.0, "PlannedCost": 6900000, "ActualCost": 7394000, "Status": "Completed"}, {"TaskID": "T058", "ProjectID": "P05", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-06-12", "PlannedFinish": "2026-06-28", "ActualStart": "2026-06-16", "ActualFinish": "2026-07-11", "PercentComplete": 1.0, "PlannedCost": 6900000, "ActualCost": 7116000, "Status": "Completed"}, {"TaskID": "T059", "ProjectID": "P05", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-06-28", "PlannedFinish": "2026-08-06", "ActualStart": "2026-06-28", "ActualFinish": "2026-08-15", "PercentComplete": 1.0, "PlannedCost": 17250000, "ActualCost": 17495000, "Status": "Completed"}, {"TaskID": "T060", "ProjectID": "P05", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-08-06", "PlannedFinish": "2026-09-15", "ActualStart": "2026-08-07", "ActualFinish": "2026-09-23", "PercentComplete": 1.0, "PlannedCost": 17250000, "ActualCost": 17507000, "Status": "Completed"}, {"TaskID": "T061", "ProjectID": "P06", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-12-01", "PlannedFinish": "2025-12-07", "ActualStart": "2025-12-03", "ActualFinish": "2025-12-05", "PercentComplete": 1.0, "PlannedCost": 1955000, "ActualCost": 1964000, "Status": "Completed"}, {"TaskID": "T062", "ProjectID": "P06", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2025-12-07", "PlannedFinish": "2025-12-14", "ActualStart": "2025-12-12", "ActualFinish": "2025-12-13", "PercentComplete": 1.0, "PlannedCost": 1955000, "ActualCost": 2041000, "Status": "Completed"}, {"TaskID": "T063", "ProjectID": "P06", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2025-12-14", "PlannedFinish": "2026-01-04", "ActualStart": "2025-12-19", "ActualFinish": "2026-01-16", "PercentComplete": 1.0, "PlannedCost": 5865000, "ActualCost": 6400000, "Status": "Completed"}, {"TaskID": "T064", "ProjectID": "P06", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-01-04", "PlannedFinish": "2026-01-24", "ActualStart": "2026-01-07", "ActualFinish": "2026-01-27", "PercentComplete": 1.0, "PlannedCost": 5865000, "ActualCost": 6302000, "Status": "Completed"}, {"TaskID": "T065", "ProjectID": "P06", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-01-24", "PlannedFinish": "2026-03-06", "ActualStart": "2026-01-26", "ActualFinish": "2026-03-26", "PercentComplete": 1.0, "PlannedCost": 11730000, "ActualCost": 13579000, "Status": "Completed"}, {"TaskID": "T066", "ProjectID": "P06", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-03-06", "PlannedFinish": "2026-04-16", "ActualStart": "2026-03-11", "ActualFinish": "2026-04-22", "PercentComplete": 1.0, "PlannedCost": 11730000, "ActualCost": 13414000, "Status": "Completed"}, {"TaskID": "T067", "ProjectID": "P06", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-04-16", "PlannedFinish": "2026-05-06", "ActualStart": "2026-04-21", "ActualFinish": "2026-05-06", "PercentComplete": 1.0, "PlannedCost": 5865000, "ActualCost": 5495000, "Status": "Completed"}, {"TaskID": "T068", "ProjectID": "P06", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-05-06", "PlannedFinish": "2026-05-27", "ActualStart": "2026-05-12", "ActualFinish": "2026-05-27", "PercentComplete": 1.0, "PlannedCost": 5865000, "ActualCost": 5603000, "Status": "Completed"}, {"TaskID": "T069", "ProjectID": "P06", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-05-27", "PlannedFinish": "2026-06-10", "ActualStart": "2026-05-30", "ActualFinish": "2026-06-09", "PercentComplete": 1.0, "PlannedCost": 3910000, "ActualCost": 4081000, "Status": "Completed"}, {"TaskID": "T070", "ProjectID": "P06", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-06-10", "PlannedFinish": "2026-06-23", "ActualStart": "2026-06-13", "ActualFinish": "2026-06-22", "PercentComplete": 1.0, "PlannedCost": 3910000, "ActualCost": 4277000, "Status": "Completed"}, {"TaskID": "T071", "ProjectID": "P06", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-06-23", "PlannedFinish": "2026-07-27", "ActualStart": "2026-06-26", "ActualFinish": "2026-07-27", "PercentComplete": 1.0, "PlannedCost": 9775000, "ActualCost": 9429000, "Status": "Completed"}, {"TaskID": "T072", "ProjectID": "P06", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-07-27", "PlannedFinish": "2026-08-31", "ActualStart": "2026-08-02", "ActualFinish": "2026-08-28", "PercentComplete": 1.0, "PlannedCost": 9775000, "ActualCost": 10336000, "Status": "Completed"}, {"TaskID": "T073", "ProjectID": "P07", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-05-04", "PlannedFinish": "2026-05-16", "ActualStart": "2026-05-10", "ActualFinish": "2026-05-20", "PercentComplete": 1.0, "PlannedCost": 2530000, "ActualCost": 2543000, "Status": "Completed"}, {"TaskID": "T074", "ProjectID": "P07", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-05-16", "PlannedFinish": "2026-05-28", "ActualStart": "2026-05-17", "ActualFinish": "2026-05-29", "PercentComplete": 1.0, "PlannedCost": 2530000, "ActualCost": 2670000, "Status": "Completed"}, {"TaskID": "T075", "ProjectID": "P07", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-05-28", "PlannedFinish": "2026-07-03", "ActualStart": "2026-05-29", "ActualFinish": "2026-07-12", "PercentComplete": 1.0, "PlannedCost": 7590000, "ActualCost": 8078000, "Status": "Completed"}, {"TaskID": "T076", "ProjectID": "P07", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-07-03", "PlannedFinish": "2026-08-08", "ActualStart": "2026-07-09", "ActualFinish": "2026-09-16", "PercentComplete": 1.0, "PlannedCost": 7590000, "ActualCost": 8231000, "Status": "Completed"}, {"TaskID": "T077", "ProjectID": "P07", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-08-08", "PlannedFinish": "2026-10-20", "ActualStart": "2026-08-13", "ActualFinish": null, "PercentComplete": 0.77, "PlannedCost": 15180000, "ActualCost": 14057000, "Status": "Delayed"}, {"TaskID": "T078", "ProjectID": "P07", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-10-20", "PlannedFinish": "2027-01-01", "ActualStart": "2026-10-24", "ActualFinish": null, "PercentComplete": 0.45, "PlannedCost": 15180000, "ActualCost": 7983000, "Status": "In Progress"}, {"TaskID": "T079", "ProjectID": "P07", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2027-01-01", "PlannedFinish": "2027-02-06", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 7590000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T080", "ProjectID": "P07", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2027-02-06", "PlannedFinish": "2027-03-14", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 7590000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T081", "ProjectID": "P07", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-03-14", "PlannedFinish": "2027-04-07", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 5060000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T082", "ProjectID": "P07", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2027-04-07", "PlannedFinish": "2027-05-02", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 5060000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T083", "ProjectID": "P07", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-05-02", "PlannedFinish": "2027-07-01", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 12650000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T084", "ProjectID": "P07", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-07-01", "PlannedFinish": "2027-08-31", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 12650000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T085", "ProjectID": "P08", "TaskName": "Site Prep - Part 1", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-06-01", "PlannedFinish": "2026-06-07", "ActualStart": "2026-06-07", "ActualFinish": "2026-06-19", "PercentComplete": 1.0, "PlannedCost": 1035000, "ActualCost": 1109000, "Status": "Completed"}, {"TaskID": "T086", "ProjectID": "P08", "TaskName": "Site Prep - Part 2", "Phase": "Site Prep", "ContractorID": "C01", "PlannedStart": "2026-06-07", "PlannedFinish": "2026-06-14", "ActualStart": "2026-06-12", "ActualFinish": "2026-06-22", "PercentComplete": 1.0, "PlannedCost": 1035000, "ActualCost": 1117000, "Status": "Completed"}, {"TaskID": "T087", "ProjectID": "P08", "TaskName": "Foundation - Part 1", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-06-14", "PlannedFinish": "2026-07-05", "ActualStart": "2026-06-18", "ActualFinish": "2026-07-11", "PercentComplete": 1.0, "PlannedCost": 3105000, "ActualCost": 3596000, "Status": "Completed"}, {"TaskID": "T088", "ProjectID": "P08", "TaskName": "Foundation - Part 2", "Phase": "Foundation", "ContractorID": "C02", "PlannedStart": "2026-07-05", "PlannedFinish": "2026-07-25", "ActualStart": "2026-07-09", "ActualFinish": "2026-07-24", "PercentComplete": 1.0, "PlannedCost": 3105000, "ActualCost": 3450000, "Status": "Completed"}, {"TaskID": "T089", "ProjectID": "P08", "TaskName": "Structure - Part 1", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-07-25", "PlannedFinish": "2026-09-04", "ActualStart": "2026-07-29", "ActualFinish": "2026-09-16", "PercentComplete": 1.0, "PlannedCost": 6210000, "ActualCost": 7350000, "Status": "Completed"}, {"TaskID": "T090", "ProjectID": "P08", "TaskName": "Structure - Part 2", "Phase": "Structure", "ContractorID": "C05", "PlannedStart": "2026-09-04", "PlannedFinish": "2026-10-15", "ActualStart": "2026-09-09", "ActualFinish": null, "PercentComplete": 0.77, "PlannedCost": 6210000, "ActualCost": 5618000, "Status": "Delayed"}, {"TaskID": "T091", "ProjectID": "P08", "TaskName": "Electrical - Part 1", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-10-15", "PlannedFinish": "2026-11-04", "ActualStart": "2026-10-18", "ActualFinish": null, "PercentComplete": 0.91, "PlannedCost": 3105000, "ActualCost": 2667000, "Status": "Delayed"}, {"TaskID": "T092", "ProjectID": "P08", "TaskName": "Electrical - Part 2", "Phase": "Electrical", "ContractorID": "C03", "PlannedStart": "2026-11-04", "PlannedFinish": "2026-11-24", "ActualStart": "2026-11-07", "ActualFinish": "2026-12-01", "PercentComplete": 1.0, "PlannedCost": 3105000, "ActualCost": 3173000, "Status": "Completed"}, {"TaskID": "T093", "ProjectID": "P08", "TaskName": "Plumbing - Part 1", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-11-24", "PlannedFinish": "2026-12-08", "ActualStart": "2026-11-24", "ActualFinish": null, "PercentComplete": 0.2, "PlannedCost": 2070000, "ActualCost": 437000, "Status": "In Progress"}, {"TaskID": "T094", "ProjectID": "P08", "TaskName": "Plumbing - Part 2", "Phase": "Plumbing", "ContractorID": "C04", "PlannedStart": "2026-12-08", "PlannedFinish": "2026-12-22", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 2070000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T095", "ProjectID": "P08", "TaskName": "Finishing - Part 1", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2026-12-22", "PlannedFinish": "2027-01-25", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 5175000, "ActualCost": 0, "Status": "Not Started"}, {"TaskID": "T096", "ProjectID": "P08", "TaskName": "Finishing - Part 2", "Phase": "Finishing", "ContractorID": "C06", "PlannedStart": "2027-01-25", "PlannedFinish": "2027-02-28", "ActualStart": null, "ActualFinish": null, "PercentComplete": 0.0, "PlannedCost": 5175000, "ActualCost": 0, "Status": "Not Started"}], "contractors": [{"ContractorID": "C01", "ContractorName": "Shakti Civil Works", "Trade": "Civil", "QualityRating": 4.2}, {"ContractorID": "C02", "ContractorName": "BuildRight Infra", "Trade": "Civil", "QualityRating": 3.6}, {"ContractorID": "C03", "ContractorName": "PowerGrid Electricals", "Trade": "Electrical", "QualityRating": 4.5}, {"ContractorID": "C04", "ContractorName": "AquaFlow Plumbing", "Trade": "Plumbing", "QualityRating": 3.8}, {"ContractorID": "C05", "ContractorName": "SteelCraft Structures", "Trade": "Structural", "QualityRating": 3.3}, {"ContractorID": "C06", "ContractorName": "FinishPro Interiors", "Trade": "Finishing", "QualityRating": 4.0}], "progress": [{"ProjectID": "P01", "MonthEnd": "2026-01-31", "PlannedCumPct": 0.0041, "ActualCumPct": 0.0039}, {"ProjectID": "P01", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.0114, "ActualCumPct": 0.0107}, {"ProjectID": "P01", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.025, "ActualCumPct": 0.0237}, {"ProjectID": "P01", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0474, "ActualCumPct": 0.0432}, {"ProjectID": "P01", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.0855, "ActualCumPct": 0.0802}, {"ProjectID": "P01", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.1437, "ActualCumPct": 0.1327}, {"ProjectID": "P01", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.2326, "ActualCumPct": 0.22}, {"ProjectID": "P01", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.3522, "ActualCumPct": 0.3315}, {"ProjectID": "P01", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.4883, "ActualCumPct": 0.4607}, {"ProjectID": "P01", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.6305, "ActualCumPct": 0.5936}, {"ProjectID": "P01", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.7501, "ActualCumPct": 0.6911}, {"ProjectID": "P01", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.8441, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.9081, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.9456, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-03-31", "PlannedCumPct": 0.9713, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-04-30", "PlannedCumPct": 0.9861, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-05-31", "PlannedCumPct": 0.995, "ActualCumPct": null}, {"ProjectID": "P01", "MonthEnd": "2027-06-30", "PlannedCumPct": 1.0, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.0057, "ActualCumPct": 0.0051}, {"ProjectID": "P02", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.0189, "ActualCumPct": 0.0164}, {"ProjectID": "P02", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0442, "ActualCumPct": 0.0395}, {"ProjectID": "P02", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.094, "ActualCumPct": 0.0839}, {"ProjectID": "P02", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.1792, "ActualCumPct": 0.1559}, {"ProjectID": "P02", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.3166, "ActualCumPct": 0.2821}, {"ProjectID": "P02", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.494, "ActualCumPct": 0.434}, {"ProjectID": "P02", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.6676, "ActualCumPct": 0.5829}, {"ProjectID": "P02", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.8098, "ActualCumPct": 0.721}, {"ProjectID": "P02", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.8994, "ActualCumPct": 0.7828}, {"ProjectID": "P02", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.9523, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.9799, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.9927, "ActualCumPct": null}, {"ProjectID": "P02", "MonthEnd": "2027-03-31", "PlannedCumPct": 1.0, "ActualCumPct": null}, {"ProjectID": "P03", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.0106, "ActualCumPct": 0.01}, {"ProjectID": "P03", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0386, "ActualCumPct": 0.0366}, {"ProjectID": "P03", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.1099, "ActualCumPct": 0.1048}, {"ProjectID": "P03", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.2554, "ActualCumPct": 0.2488}, {"ProjectID": "P03", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.4917, "ActualCumPct": 0.4808}, {"ProjectID": "P03", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.7316, "ActualCumPct": 0.6961}, {"ProjectID": "P03", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.8831, "ActualCumPct": 0.8526}, {"ProjectID": "P03", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.9584, "ActualCumPct": 0.9164}, {"ProjectID": "P03", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.9882, "ActualCumPct": 0.9669}, {"ProjectID": "P03", "MonthEnd": "2026-12-31", "PlannedCumPct": 1.0, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.0054, "ActualCumPct": 0.0049}, {"ProjectID": "P04", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.0192, "ActualCumPct": 0.0176}, {"ProjectID": "P04", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.0463, "ActualCumPct": 0.041}, {"ProjectID": "P04", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.101, "ActualCumPct": 0.0926}, {"ProjectID": "P04", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.2, "ActualCumPct": 0.1777}, {"ProjectID": "P04", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.348, "ActualCumPct": 0.319}, {"ProjectID": "P04", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.5376, "ActualCumPct": 0.4793}, {"ProjectID": "P04", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.712, "ActualCumPct": 0.6307}, {"ProjectID": "P04", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.8446, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.9245, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.9639, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-03-31", "PlannedCumPct": 0.9864, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-04-30", "PlannedCumPct": 0.997, "ActualCumPct": null}, {"ProjectID": "P04", "MonthEnd": "2027-05-31", "PlannedCumPct": 1.0, "ActualCumPct": null}, {"ProjectID": "P05", "MonthEnd": "2025-11-30", "PlannedCumPct": 0.009, "ActualCumPct": 0.0086}, {"ProjectID": "P05", "MonthEnd": "2025-12-31", "PlannedCumPct": 0.0343, "ActualCumPct": 0.0326}, {"ProjectID": "P05", "MonthEnd": "2026-01-31", "PlannedCumPct": 0.0958, "ActualCumPct": 0.091}, {"ProjectID": "P05", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.2107, "ActualCumPct": 0.2002}, {"ProjectID": "P05", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.4205, "ActualCumPct": 0.3995}, {"ProjectID": "P05", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.6552, "ActualCumPct": 0.6225}, {"ProjectID": "P05", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.8385, "ActualCumPct": 0.803}, {"ProjectID": "P05", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.9343, "ActualCumPct": 0.9058}, {"ProjectID": "P05", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.9783, "ActualCumPct": 0.9605}, {"ProjectID": "P05", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.9959, "ActualCumPct": 0.99}, {"ProjectID": "P05", "MonthEnd": "2026-09-30", "PlannedCumPct": 1.0, "ActualCumPct": 1.0}, {"ProjectID": "P06", "MonthEnd": "2025-12-31", "PlannedCumPct": 0.0133, "ActualCumPct": 0.0124}, {"ProjectID": "P06", "MonthEnd": "2026-01-31", "PlannedCumPct": 0.0532, "ActualCumPct": 0.0495}, {"ProjectID": "P06", "MonthEnd": "2026-02-28", "PlannedCumPct": 0.1446, "ActualCumPct": 0.1344}, {"ProjectID": "P06", "MonthEnd": "2026-03-31", "PlannedCumPct": 0.3513, "ActualCumPct": 0.3268}, {"ProjectID": "P06", "MonthEnd": "2026-04-30", "PlannedCumPct": 0.6228, "ActualCumPct": 0.5792}, {"ProjectID": "P06", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.8407, "ActualCumPct": 0.7912}, {"ProjectID": "P06", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.9447, "ActualCumPct": 0.9071}, {"ProjectID": "P06", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.986, "ActualCumPct": 0.9664}, {"ProjectID": "P06", "MonthEnd": "2026-08-31", "PlannedCumPct": 1.0, "ActualCumPct": 1.0}, {"ProjectID": "P07", "MonthEnd": "2026-05-31", "PlannedCumPct": 0.005, "ActualCumPct": 0.0049}, {"ProjectID": "P07", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.0149, "ActualCumPct": 0.0146}, {"ProjectID": "P07", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.0336, "ActualCumPct": 0.0323}, {"ProjectID": "P07", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.0672, "ActualCumPct": 0.0647}, {"ProjectID": "P07", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.1226, "ActualCumPct": 0.1185}, {"ProjectID": "P07", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.2135, "ActualCumPct": 0.2063}, {"ProjectID": "P07", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.3383, "ActualCumPct": 0.3255}, {"ProjectID": "P07", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.4948, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.6522, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-02-28", "PlannedCumPct": 0.7719, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-03-31", "PlannedCumPct": 0.8677, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-04-30", "PlannedCumPct": 0.9269, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-05-31", "PlannedCumPct": 0.9631, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-06-30", "PlannedCumPct": 0.9828, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-07-31", "PlannedCumPct": 0.994, "ActualCumPct": null}, {"ProjectID": "P07", "MonthEnd": "2027-08-31", "PlannedCumPct": 1.0, "ActualCumPct": null}, {"ProjectID": "P08", "MonthEnd": "2026-06-30", "PlannedCumPct": 0.0127, "ActualCumPct": 0.0117}, {"ProjectID": "P08", "MonthEnd": "2026-07-31", "PlannedCumPct": 0.0516, "ActualCumPct": 0.0484}, {"ProjectID": "P08", "MonthEnd": "2026-08-31", "PlannedCumPct": 0.1559, "ActualCumPct": 0.1491}, {"ProjectID": "P08", "MonthEnd": "2026-09-30", "PlannedCumPct": 0.3637, "ActualCumPct": 0.3443}, {"ProjectID": "P08", "MonthEnd": "2026-10-31", "PlannedCumPct": 0.6449, "ActualCumPct": 0.616}, {"ProjectID": "P08", "MonthEnd": "2026-11-30", "PlannedCumPct": 0.8491, "ActualCumPct": 0.8018}, {"ProjectID": "P08", "MonthEnd": "2026-12-31", "PlannedCumPct": 0.9504, "ActualCumPct": null}, {"ProjectID": "P08", "MonthEnd": "2027-01-31", "PlannedCumPct": 0.988, "ActualCumPct": null}, {"ProjectID": "P08", "MonthEnd": "2027-02-28", "PlannedCumPct": 1.0, "ActualCumPct": null}], "resources": [{"ProjectID": "P01", "LabourPct": 71, "EquipmentPct": 80, "MachinesPct": 83}, {"ProjectID": "P02", "LabourPct": 88, "EquipmentPct": 55, "MachinesPct": 67}, {"ProjectID": "P03", "LabourPct": 71, "EquipmentPct": 68, "MachinesPct": 75}, {"ProjectID": "P04", "LabourPct": 87, "EquipmentPct": 75, "MachinesPct": 77}, {"ProjectID": "P07", "LabourPct": 76, "EquipmentPct": 83, "MachinesPct": 61}, {"ProjectID": "P08", "LabourPct": 78, "EquipmentPct": 85, "MachinesPct": 58}]};
+// ---- Browser engine: server.js business logic, no Node APIs ----
+(function () {
+let db = JSON.parse(JSON.stringify(window.__DATA));
+const SEED = window.__SEED;
+const save = () => {};
+const day = s => new Date(s + 'T00:00:00Z');
+const diffDays = (a, b) => Math.round((day(b) - day(a)) / 86400000);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pick = pid => !pid || pid === 'all';
+
+function taskView(t) {
+  const end = t.ActualFinish || db.statusDate;
+  const contractor = db.contractors.find(c => c.ContractorID === t.ContractorID);
+  const project = db.projects.find(p => p.ProjectID === t.ProjectID);
+  return { ...t, delayDays: Math.max(0, diffDays(t.PlannedFinish, end)),
+           ContractorName: contractor?.ContractorName, ProjectName: project?.ProjectName };
+}
+
+function metrics(tasks, budget) {
+  const planned = tasks.reduce((s, t) => s + t.PlannedCost, 0);
+  const actual = tasks.reduce((s, t) => s + t.ActualCost, 0);
+  const ev = tasks.reduce((s, t) => s + t.PlannedCost * t.PercentComplete, 0);
+  const plannedToday = tasks.reduce((s, t) => {
+    const span = Math.max(1, diffDays(t.PlannedStart, t.PlannedFinish));
+    return s + t.PlannedCost * clamp(diffDays(t.PlannedStart, db.statusDate) / span, 0, 1);
+  }, 0);
+  const delayed = tasks.filter(t => t.Status === 'Delayed').length;
+  return {
+    totalTasks: tasks.length, delayedTasks: delayed,
+    delayedPct: tasks.length ? delayed / tasks.length : 0,
+    delayDays: tasks.map(taskView).reduce((s, t) => s + t.delayDays, 0),
+    plannedCost: planned, actualCost: actual, earnedValue: ev, budget,
+    costVariance: ev - actual,                       // negative = over cost for the work done
+    cpi: actual ? ev / actual : 0,
+    budgetUsedPct: budget ? actual / budget : 0,
+    actualPctComplete: planned ? ev / planned : 0,
+    plannedPctToday: planned ? plannedToday / planned : 0
+  };
+}
+
+function projectStatus(tasks, m) {
+  if (tasks.length && tasks.every(t => t.Status === 'Completed')) return { status: 'Completed', health: 'On Track' };
+  const sv = m.actualPctComplete - m.plannedPctToday;
+  if (sv < -0.05 || m.delayedTasks >= 2) return { status: 'Delayed', health: 'Delayed' };
+  return { status: 'In Progress', health: sv < -0.02 ? 'At Risk' : 'On Track' };
+}
+
+const tasksOf = pid => db.tasks.filter(t => pick(pid) || t.ProjectID === pid);
+const projectsOf = pid => db.projects.filter(p => pick(pid) || p.ProjectID === pid);
+const budgetOf = pid => projectsOf(pid).reduce((s, p) => s + p.TotalBudget, 0);
+const projectList = () => db.projects.map(p => {
+  const ts = db.tasks.filter(t => t.ProjectID === p.ProjectID);
+  const m = metrics(ts, p.TotalBudget);
+  return { ...p, ...m, ...projectStatus(ts, m) };
+});
+
+function contractorStats(pid) {
+  return db.contractors.map(c => {
+    const ts = tasksOf(pid).filter(t => t.ContractorID === c.ContractorID);
+    const m = metrics(ts, 0);
+    const done = ts.filter(t => t.Status === 'Completed');
+    const onTimePct = done.length ? done.filter(t => t.ActualFinish <= t.PlannedFinish).length / done.length : 0;
+    // Score = 40% cost efficiency (CPI, max 1) + 30% schedule (1 - delayed %) + 30% quality rating / 5
+    const score = ts.length ? 0.4 * Math.min(1, m.cpi) + 0.3 * (1 - m.delayedPct) + 0.3 * (c.QualityRating / 5) : null;
+    return { ...c, tasks: ts.length, delayedTasks: m.delayedTasks, delayDays: m.delayDays, cpi: m.cpi,
+             plannedCost: m.plannedCost, actualCost: m.actualCost, onTimePct, score };
+  }).filter(c => c.tasks > 0);
+}
+
+// Portfolio S-curve: budget-weighted, 0% before a project starts, 100% planned after it ends
+function sCurve(pid) {
+  const projs = projectsOf(pid);
+  const ids = projs.map(p => p.ProjectID);
+  const months = [...new Set(db.progress.filter(r => ids.includes(r.ProjectID)).map(r => r.MonthEnd.slice(0, 7)))].sort();
+  const statusMonth = db.statusDate.slice(0, 7);
+  const totalBudget = projs.reduce((s, p) => s + p.TotalBudget, 0);
+  return months.map(month => {
+    let pl = 0, ac = 0;
+    projs.forEach(p => {
+      const rows = db.progress.filter(r => r.ProjectID === p.ProjectID).sort((a, b) => a.MonthEnd.localeCompare(b.MonthEnd));
+      if (!rows.length) return;
+      const rec = rows.find(r => r.MonthEnd.startsWith(month));
+      const w = p.TotalBudget / totalBudget;
+      if (rec) { pl += w * rec.PlannedCumPct; ac += w * (rec.ActualCumPct ?? 0); }
+      else if (month < rows[0].MonthEnd.slice(0, 7)) { /* not started */ }
+      else { const last = rows[rows.length - 1]; pl += w; ac += w * (last.ActualCumPct ?? 0); }
+    });
+    return { month, planned: pl, actual: month <= statusMonth ? ac : null };
+  });
+}
+
+function insights(pid) {
+  const m = metrics(tasksOf(pid), budgetOf(pid));
+  const list = projectList().filter(p => pick(pid) || p.ProjectID === pid);
+  const out = [];
+  const a = Math.round(m.actualPctComplete * 100), p = Math.round(m.plannedPctToday * 100);
+  out.push({ ok: a >= p - 2, text: a >= p - 2 ? `Project progress is on track (${a}% vs ${p}% planned)` : `Progress is behind plan (${a}% vs ${p}% planned)` });
+  const bv = m.earnedValue ? (m.actualCost - m.earnedValue) / m.earnedValue : 0;
+  out.push({ ok: bv <= 0.03, text: `Budget variance is ${bv >= 0 ? '+' : ''}${(bv * 100).toFixed(1)}% (actual cost vs value of work done)` });
+  const dp = list.filter(x => x.status === 'Delayed').length;
+  out.push({ ok: dp === 0, text: dp ? `${dp} project${dp > 1 ? 's are' : ' is'} delayed - immediate action required` : 'No projects are delayed' });
+  const cs = contractorStats(pid).sort((x, y) => x.score - y.score)[0];
+  if (cs) out.push({ ok: cs.score >= 0.85, text: `Lowest contractor score: ${cs.ContractorName} (${Math.round(cs.score * 100)}/100)` });
+  return out;
+}
+
+const csv = (rows, cols) => [cols.join(',')].concat(rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))).join('\n');
+
+
+// ---------- CSV import (MS Project / Excel -> Save As CSV) ----------
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const rows = []; let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += ch; }
+    else if (ch === '"') inQ = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x.trim() !== '')) rows.push(row); row = []; }
+    else cur += ch;
+  }
+  row.push(cur); if (row.some(x => x.trim() !== '')) rows.push(row);
+  return rows;
+}
+const norm = h => String(h).toLowerCase().replace(/[^a-z0-9]/g, '');
+const ALIASES = {
+  taskid: ['taskid', 'id', 'uniqueid'], projectid: ['projectid'], projectname: ['projectname', 'project'],
+  taskname: ['taskname', 'name', 'task'], phase: ['phase', 'category'],
+  contractorid: ['contractorid'], contractorname: ['contractorname', 'contractor', 'resourcenames', 'resourcename', 'resource'],
+  plannedstart: ['plannedstart', 'start', 'baselinestart'], plannedfinish: ['plannedfinish', 'finish', 'baselinefinish', 'end'],
+  actualstart: ['actualstart'], actualfinish: ['actualfinish'],
+  percentcomplete: ['percentcomplete', 'complete', 'pctcomplete'],
+  plannedcost: ['plannedcost', 'cost', 'baselinecost', 'budget'], actualcost: ['actualcost']
+};
+function normDate(v) {
+  v = String(v ?? '').trim(); if (!v || v.toUpperCase() === 'NA') return null;
+  let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  m = v.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);                // dd-mm-yyyy or dd/mm/yy
+  if (m) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+  return undefined;                                                       // unparseable
+}
+const num = v => { const n = Number(String(v ?? '').replace(/[^0-9.\-]/g, '')); return String(v ?? '').trim() === '' ? NaN : n; };
+
+function importTasks(text, mode) {
+  const rows = parseCSV(text);
+  if (rows.length < 2) return { error: 'CSV is empty or has no data rows' };
+  const idx = {}; const header = rows[0].map(norm);
+  for (const [key, names] of Object.entries(ALIASES)) { const i = header.findIndex(h => names.includes(h)); if (i >= 0) idx[key] = i; }
+  const need = ['taskname', 'plannedstart', 'plannedfinish', 'plannedcost'];
+  const missing = need.filter(k => idx[k] === undefined);
+  if (idx.projectid === undefined && idx.projectname === undefined) missing.push('projectid (or projectname)');
+  if (missing.length) return { error: 'Missing required columns: ' + missing.join(', '), details: ['Found columns: ' + rows[0].join(', ')] };
+  const get = (r, k) => idx[k] === undefined ? '' : (r[idx[k]] ?? '').trim();
+  const errors = [], out = []; let seq = mode === 'append' ? db.tasks.length : 0;
+  rows.slice(1).forEach((r, n) => {
+    const line = n + 2, bad = m => errors.push(`Row ${line}: ${m}`);
+    const pref = get(r, 'projectid') || get(r, 'projectname');
+    let proj = db.projects.find(p => p.ProjectID.toLowerCase() === pref.toLowerCase()) || db.projects.find(p => p.ProjectName.toLowerCase() === pref.toLowerCase());
+    if (!proj) return bad(`unknown project "${pref}"`);
+    const cname = get(r, 'contractorid') || get(r, 'contractorname');
+    const con = db.contractors.find(c => c.ContractorID === cname) || db.contractors.find(c => c.ContractorName.toLowerCase() === cname.toLowerCase());
+    if (!con) return bad(`unknown contractor "${cname}" (add it to contractors in data.json first)`);
+    const ps = normDate(get(r, 'plannedstart')), pf = normDate(get(r, 'plannedfinish'));
+    if (!ps || !pf) return bad('PlannedStart/PlannedFinish must be a valid date (yyyy-mm-dd or dd-mm-yyyy)');
+    if (pf < ps) return bad('PlannedFinish is before PlannedStart');
+    const asr = get(r, 'actualstart'), afr = get(r, 'actualfinish');
+    const as = asr ? normDate(asr) : null, af = afr ? normDate(afr) : null;
+    if (as === undefined || af === undefined) return bad('ActualStart/ActualFinish is not a valid date');
+    let pc = get(r, 'percentcomplete') === '' ? 0 : num(get(r, 'percentcomplete'));
+    if (Number.isNaN(pc) || pc < 0) return bad('PercentComplete must be a number');
+    if (pc > 1) pc = pc / 100;
+    if (pc > 1) return bad('PercentComplete cannot exceed 100%');
+    const pcost = num(get(r, 'plannedcost')), acost = get(r, 'actualcost') === '' ? 0 : num(get(r, 'actualcost'));
+    if (Number.isNaN(pcost) || pcost < 0) return bad('PlannedCost must be a number');
+    if (Number.isNaN(acost) || acost < 0) return bad('ActualCost must be a number');
+    const t = { TaskID: get(r, 'taskid') || 'T' + String(++seq).padStart(3, '0'), ProjectID: proj.ProjectID, TaskName: get(r, 'taskname'),
+      Phase: get(r, 'phase') || 'General', ContractorID: con.ContractorID, PlannedStart: ps, PlannedFinish: pf,
+      ActualStart: as, ActualFinish: af, PercentComplete: pc, PlannedCost: pcost, ActualCost: acost, Status: '' };
+    if (!t.TaskName) return bad('TaskName is empty');
+    // status is always recalculated by the backend
+    if (pc >= 1) { t.Status = 'Completed'; t.ActualFinish = af || t.PlannedFinish; }
+    else if (pc <= 0) { t.Status = 'Not Started'; t.ActualFinish = null; }
+    else { t.ActualFinish = null; const span = Math.max(1, diffDays(ps, pf)); const pp = clamp(diffDays(ps, db.statusDate) / span, 0, 1);
+      t.Status = (pp - pc > 0.1 || pf < db.statusDate) ? 'Delayed' : 'In Progress'; }
+    out.push(t);
+  });
+  if (errors.length) return { error: `${errors.length} row(s) have problems - nothing was imported`, details: errors.slice(0, 12) };
+  const ids = new Set(); for (const t of (mode === 'append' ? db.tasks.concat(out) : out)) { if (ids.has(t.TaskID)) return { error: `Duplicate TaskID ${t.TaskID}` }; ids.add(t.TaskID); }
+  db.tasks = mode === 'append' ? db.tasks.concat(out) : out;
+  save();
+  return { ok: true, imported: out.length, mode, totalTasks: db.tasks.length };
+}
+
+// ---------- Data entry (add project / contractor / task from the UI) ----------
+const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(day(v));
+const str = (v, n) => String(v ?? '').trim().slice(0, n);
+const nextId = (prefix, list, key, pad) => prefix + String(list.reduce((mx, x) => Math.max(mx, parseInt(String(x[key]).slice(1), 10) || 0), 0) + 1).padStart(pad, '0');
+// Same status rule as the PUT /api/tasks route (kept in one place for new tasks)
+function taskStatus(t) {
+  if (t.PercentComplete >= 1) return 'Completed';
+  if (t.PercentComplete <= 0) return 'Not Started';
+  const span = Math.max(1, diffDays(t.PlannedStart, t.PlannedFinish));
+  const plannedPct = clamp(diffDays(t.PlannedStart, db.statusDate) / span, 0, 1);
+  return (plannedPct - t.PercentComplete > 0.1 || t.PlannedFinish < db.statusDate) ? 'Delayed' : 'In Progress';
+}
+function createRecord(pathname, b) {
+  if (pathname === '/api/projects') {
+    const name = str(b.ProjectName, 120);
+    if (!name) return { error: 'Project name is required' };
+    if (!isDate(b.StartDate) || !isDate(b.EndDate)) return { error: 'Enter valid start and end dates (yyyy-mm-dd)' };
+    if (b.EndDate < b.StartDate) return { error: 'End date cannot be before start date' };
+    const budget = Number(b.TotalBudget);
+    if (!(budget > 0)) return { error: 'Budget must be a number greater than 0' };
+    const p = { ProjectID: nextId('P', db.projects, 'ProjectID', 2), ProjectName: name, Location: str(b.Location, 80),
+      TotalBudget: budget, StartDate: b.StartDate, EndDate: b.EndDate, ProjectManager: str(b.ProjectManager, 80), Latitude: null, Longitude: null };
+    db.projects.push(p); save(); return { ok: true, created: p };
+  }
+  if (pathname === '/api/contractors') {
+    const name = str(b.ContractorName, 120), trade = str(b.Trade, 60);
+    if (!name) return { error: 'Contractor name is required' };
+    if (!trade) return { error: 'Trade (e.g. Civil, Electrical) is required' };
+    const rating = b.QualityRating === undefined || b.QualityRating === '' ? 3 : Number(b.QualityRating);
+    if (!(rating >= 0 && rating <= 5)) return { error: 'Quality rating must be between 0 and 5' };
+    const c = { ContractorID: nextId('C', db.contractors, 'ContractorID', 2), ContractorName: name, Trade: trade, QualityRating: rating };
+    db.contractors.push(c); save(); return { ok: true, created: c };
+  }
+  if (pathname === '/api/tasks') {
+    const proj = db.projects.find(x => x.ProjectID === b.ProjectID);
+    if (!proj) return { error: 'Please select a project' };
+    const con = db.contractors.find(x => x.ContractorID === b.ContractorID);
+    if (!con) return { error: 'Please select a contractor' };
+    const name = str(b.TaskName, 160);
+    if (!name) return { error: 'Task name is required' };
+    if (!isDate(b.PlannedStart) || !isDate(b.PlannedFinish)) return { error: 'Enter valid planned start and finish dates' };
+    if (b.PlannedFinish < b.PlannedStart) return { error: 'Planned finish cannot be before planned start' };
+    const planned = Number(b.PlannedCost);
+    if (!(planned >= 0) || b.PlannedCost === '' ) return { error: 'Planned cost must be a number, 0 or more' };
+    const actual = b.ActualCost === undefined || b.ActualCost === '' ? 0 : Number(b.ActualCost);
+    if (!(actual >= 0)) return { error: 'Actual cost must be a number, 0 or more' };
+    const pcRaw = b.PercentComplete === undefined || b.PercentComplete === '' ? 0 : Number(b.PercentComplete);
+    if (!(pcRaw >= 0 && pcRaw <= 100)) return { error: '% complete must be between 0 and 100' };
+    const pc = pcRaw / 100;
+    const t = { TaskID: nextId('T', db.tasks, 'TaskID', 3), ProjectID: proj.ProjectID, TaskName: name, Phase: str(b.Phase, 60) || 'General',
+      ContractorID: con.ContractorID, PlannedStart: b.PlannedStart, PlannedFinish: b.PlannedFinish,
+      ActualStart: pc > 0 ? (isDate(b.ActualStart) ? b.ActualStart : b.PlannedStart) : null,
+      ActualFinish: pc >= 1 ? db.statusDate : null, PercentComplete: pc, PlannedCost: planned, ActualCost: actual, Status: '' };
+    t.Status = taskStatus(t);
+    db.tasks.push(t); save(); return { ok: true, created: t };
+  }
+  return { error: 'Not found' };
+}
+const readRaw = req => new Promise((res, rej) => { let b = ''; req.on('data', c => { b += c; if (b.length > 5e6) req.destroy(); }); req.on('end', () => res(b)); req.on('error', rej); });
+
+const api = {
+  'GET /api/meta': () => ({ statusDate: db.statusDate }),
+  'GET /api/projects': () => projectList(),
+  'GET /api/summary': q => ({ statusDate: db.statusDate, ...metrics(tasksOf(q.project), budgetOf(q.project)) }),
+  'GET /api/project-status': q => {
+    const l = projectList().filter(p => pick(q.project) || p.ProjectID === q.project);
+    const c = s => l.filter(p => p.status === s).length;
+    return { total: l.length, completed: c('Completed'), inProgress: c('In Progress'), delayed: c('Delayed') };
+  },
+  'GET /api/budget-by-phase': q => {
+    const out = {};
+    tasksOf(q.project).forEach(t => {
+      out[t.Phase] = out[t.Phase] || { phase: t.Phase, planned: 0, actual: 0 };
+      out[t.Phase].planned += t.PlannedCost; out[t.Phase].actual += t.ActualCost;
+    });
+    return Object.values(out);
+  },
+  'GET /api/scurve': q => sCurve(q.project),
+  'GET /api/delayed-tasks': q => tasksOf(q.project).map(taskView).filter(t => t.Status === 'Delayed').sort((a, b) => b.delayDays - a.delayDays),
+  'GET /api/tasks': q => tasksOf(q.project).map(taskView),
+  'GET /api/contractors': q => contractorStats(q.project),
+  'GET /api/resources': q => {
+    const active = projectList().filter(p => p.status !== 'Completed' && (pick(q.project) || p.ProjectID === q.project)).map(p => p.ProjectID);
+    const rows = db.resources.filter(r => active.includes(r.ProjectID));
+    const avg = k => rows.length ? Math.round(rows.reduce((s, r) => s + r[k], 0) / rows.length) : null;
+    return { labour: avg('LabourPct'), equipment: avg('EquipmentPct'), machines: avg('MachinesPct'), projects: rows.length };
+  },
+  'GET /api/insights': q => insights(q.project),
+  'GET /api/contractor-list': () => db.contractors,
+  'GET /api/export/tasks.csv': q => ({ __csv: csv(tasksOf(q.project).map(taskView), ['TaskID', 'ProjectName', 'TaskName', 'Phase', 'ContractorName', 'PlannedStart', 'PlannedFinish', 'ActualFinish', 'PercentComplete', 'PlannedCost', 'ActualCost', 'Status', 'delayDays']), name: 'tasks.csv' }),
+  'GET /api/export/delayed.csv': q => ({ __csv: csv(tasksOf(q.project).map(taskView).filter(t => t.Status === 'Delayed'), ['TaskID', 'ProjectName', 'TaskName', 'ContractorName', 'PlannedFinish', 'PercentComplete', 'delayDays']), name: 'delayed-tasks.csv' }),
+  'POST /api/reset': () => { fs.copyFileSync(SEED_FILE, DATA_FILE); db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); return { ok: true }; }
+};
+api['POST /api/reset'] = () => { db = JSON.parse(JSON.stringify(SEED)); return { ok: true }; };
+async function routeTask(id, body) {
+  const t = db.tasks.find(x => x.TaskID === id);
+  if (!t) return { error: 'Task not found' };
+  if (body.PercentComplete !== undefined) {
+    const p = Number(body.PercentComplete);
+    if (!(p >= 0 && p <= 1)) return { error: 'PercentComplete must be between 0 and 1' };
+    t.PercentComplete = p;
+  }
+  if (body.ActualCost !== undefined) {
+    const c = Number(body.ActualCost);
+    if (!(c >= 0)) return { error: 'ActualCost must be a number >= 0' };
+    t.ActualCost = c;
+  }
+  if (t.PercentComplete >= 1) { t.Status = 'Completed'; t.ActualFinish = t.ActualFinish || db.statusDate; }
+  else if (t.PercentComplete <= 0) { t.Status = 'Not Started'; t.ActualFinish = null; }
+  else {
+    t.ActualFinish = null;
+    const span = Math.max(1, diffDays(t.PlannedStart, t.PlannedFinish));
+    const plannedPct = clamp(diffDays(t.PlannedStart, db.statusDate) / span, 0, 1);
+    t.Status = (plannedPct - t.PercentComplete > 0.1 || t.PlannedFinish < db.statusDate) ? 'Delayed' : 'In Progress';
+  }
+  return taskView(t);
+}
+// Routes an HTTP-like request to the same handlers server.js uses
+window.__route = async (method, path, q, body) => {
+  const key = method + ' ' + path;
+  if (api[key]) return api[key](q);
+  if (method === 'POST' && ['/api/projects', '/api/contractors', '/api/tasks'].includes(path)) return createRecord(path, body || {});
+  if (method === 'POST' && path === '/api/import/tasks') return importTasks(body || '', q.mode === 'append' ? 'append' : 'replace');
+  const m = path.match(/^\/api\/tasks\/([A-Za-z0-9]+)$/);
+  if (m && method === 'PUT') return routeTask(m[1], body || {});
+  return { error: 'Not found' };
+};
+})();
+window.fetch = async (url, opts = {}) => {
+  const u = new URL(url, 'http://local');
+  const method = (opts.method || 'GET').toUpperCase();
+  const h = opts.headers || {};
+  const ct = (h['Content-Type'] || h['content-type'] || '');
+  let body = opts.body;
+  if (typeof body === 'string' && ct.includes('json')) body = JSON.parse(body);
+  const out = await window.__route(method, u.pathname, Object.fromEntries(u.searchParams), body);
+  if (out && out.__csv !== undefined) return new Response(out.__csv, { status: 200, headers: { 'Content-Type': 'text/csv' } });
+  return new Response(JSON.stringify(out), { status: out.error ? (out.error === 'Not found' ? 404 : 400) : 200, headers: { 'Content-Type': 'application/json' } });
+};
+// Download links (Reports / Settings) become in-browser CSV downloads
+document.addEventListener('click', async e => {
+  const a = e.target.closest && e.target.closest('a[href^="/api/export"]');
+  if (!a) return;
+  e.preventDefault();
+  const u = new URL(a.getAttribute('href'), 'http://local');
+  const out = await window.__route('GET', u.pathname, Object.fromEntries(u.searchParams));
+  const name = out.name || 'export.csv';
+  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([out.__csv], { type: 'text/csv' })), download: name });
+  document.body.appendChild(link); link.click(); link.remove();
+});
+
+</script>
+<script>
+// BuildTrack Analytics - frontend (vanilla JS, SVG charts, no libraries)
+const $ = id => document.getElementById(id);
+const state = { project: 'all', view: 'overview' };
+// Safe API helper: never fails silently. Always returns an object; errors come back as { error }.
+async function api(p, o) {
+  try {
+    const r = await fetch('/api/' + p, o);
+    let body;
+    try { body = await r.json(); } catch (_) { body = { error: 'Server did not return a valid response (HTTP ' + r.status + ')' }; }
+    if (!r.ok && !body.error) body = { ...body, error: 'Request failed (HTTP ' + r.status + ')' };
+    return body;
+  } catch (e) {
+    return { error: 'Could not reach the server. Is "node server.js" running and is the correct URL (localhost:3000) open?' };
+  }
+}
+const q = () => `project=${state.project}`;
+const C = { blue: '#1e88e5', orange: '#f5a623', green: '#2e9e6a', red: '#e04848', grey: '#8a94ab' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const inr = n => 'Rs ' + (Math.abs(n) >= 1e7 ? (n / 1e7).toFixed(2) + ' Cr' : Math.abs(n) >= 1e5 ? (n / 1e5).toFixed(2) + ' L' : Math.round(n).toLocaleString('en-IN'));
+const cr = n => { const v = n / 1e7; return (v >= 10 ? v.toFixed(0) : v.toFixed(1)).replace(/\.0$/, '') + ' Cr'; };
+const pct = (n, d = 1) => (n * 100).toFixed(d) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const slug = s => s.replace(/\s/g, '');
+const pill = s => `<span class="pill ${slug(s)}">${s}</span>`;
+const statusColor = s => ({ Completed: C.green, 'In Progress': C.orange, Delayed: C.red }[s] || C.grey);
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2300); };
+const monthLabel = m => { const [y, mo] = m.split('-'); return MON[+mo - 1] + ' ' + y.slice(2); };
+const D = s => new Date(s + 'T00:00:00Z');
+
+// ---------- charts ----------
+function barChart(el, labels, series, fmt, vals = true) {
+  const W = 560, H = 270, m = { l: 52, r: 8, t: 14, b: 44 };
+  const rawMax = Math.max(...series.flatMap(s => s.values)) * 1.08 || 1;
+  const pw = Math.pow(10, Math.floor(Math.log10(rawMax))), nn = rawMax / pw;
+  const max = (nn <= 1 ? 1 : nn <= 2 ? 2 : nn <= 5 ? 5 : 10) * pw;
+  const gw = (W - m.l - m.r) / labels.length, bw = Math.min(36, gw / (series.length + 0.8));
+  let g = '';
+  for (let i = 0; i <= 5; i++) {
+    const y = H - m.b - (H - m.t - m.b) * i / 5;
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="#e6eaf2"/><text x="${m.l - 6}" y="${y + 4}" text-anchor="end">${fmt(max * i / 5)}</text>`;
+  }
+  labels.forEach((lb, i) => {
+    const x0 = m.l + gw * i + gw / 2 - bw * series.length / 2;
+    series.forEach((s, k) => {
+      const h = (H - m.t - m.b) * s.values[i] / max, x = x0 + bw * k, y = H - m.b - h;
+      g += `<rect x="${x}" y="${y}" width="${bw - 2}" height="${h}" rx="3" fill="${s.color}"><title>${esc(lb)} · ${s.name}: ${fmt(s.values[i])}</title></rect>`;
+      if (vals && labels.length <= 8) g += `<text x="${x + (bw - 2) / 2}" y="${y - 4}" text-anchor="middle" style="font-size:9px;font-weight:bold">${fmt(s.values[i]).replace(' Cr', '')}</text>`;
+    });
+    const cut = t => t.length > 11 ? t.slice(0, 10) + '…' : t, words = lb.split(' ');
+    const l1 = cut(words[0]), l2 = cut(words.slice(1, 3).join(' '));
+    g += `<text x="${m.l + gw * i + gw / 2}" y="${H - m.b + 15}" text-anchor="middle" style="font-size:9px">${esc(l1)}</text><text x="${m.l + gw * i + gw / 2}" y="${H - m.b + 27}" text-anchor="middle" style="font-size:9px">${esc(l2)}</text>`;
+  });
+  el.innerHTML = `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+
+function lineChart(el, rows, tall = false) {
+  const W = 560, H = tall ? 340 : 270, m = { l: 42, r: 26, t: 22, b: 30 };
+  const X = i => m.l + (W - m.l - m.r) * i / Math.max(1, rows.length - 1);
+  const Y = v => H - m.b - (H - m.t - m.b) * v;
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = i / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6eaf2"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v * 100}%</text>`; }
+  const step = Math.ceil(rows.length / 8);
+  rows.forEach((r, i) => { if (i % step === 0) g += `<text x="${X(i)}" y="${H - m.b + 16}" text-anchor="middle">${monthLabel(r.month)}</text>`; });
+  const path = (key, color, dash) => {
+    let d = ''; rows.forEach((r, i) => { if (r[key] !== null) d += (d ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(r[key]).toFixed(1); });
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.6" ${dash ? 'stroke-dasharray="6 4"' : ''}/>`;
+  };
+  g += path('planned', C.blue, true) + path('actual', C.orange, false);
+  rows.forEach((r, i) => { if (r.actual !== null) g += `<circle cx="${X(i)}" cy="${Y(r.actual)}" r="3.4" fill="${C.orange}"><title>${monthLabel(r.month)} · Actual ${pct(r.actual)} / Planned ${pct(r.planned)}</title></circle>`; });
+  let last = -1; rows.forEach((r, i) => { if (r.actual !== null) last = i; });
+  if (last >= 0) {
+    const x = X(last), y = Y(rows[last].actual);
+    g += `<rect x="${x - 22}" y="${y - 30}" width="44" height="19" rx="5" fill="#2b3a5c"/><text x="${x}" y="${y - 17}" text-anchor="middle" style="fill:#fff;font-weight:bold">${Math.round(rows[last].actual * 100)}%</text>`;
+  }
+  el.innerHTML = `<div class="legend"><span><i class="dash"></i>Planned Progress</span><span><i style="background:${C.orange};border-radius:2px;height:3px;width:16px;vertical-align:3px"></i>Actual Progress</span></div><svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+
+function donut(el, parts, total) {
+  const R = 62, Cc = 2 * Math.PI * R; let off = 0, arcs = '';
+  parts.forEach(p => {
+    const len = total ? Cc * p.value / total : 0;
+    if (len > 0) arcs += `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${p.color}" stroke-width="30" stroke-dasharray="${len} ${Cc - len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${p.label}: ${p.value}</title></circle>`;
+    off += len;
+  });
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">
+    <svg viewBox="0 0 180 180" width="170">${arcs}<circle r="46" cx="90" cy="90" fill="#fff"/><text x="90" y="92" text-anchor="middle" style="font-size:30px;font-weight:bold;fill:#14203a">${total}</text><text x="90" y="110" text-anchor="middle" style="font-size:12px">Total</text></svg>
+    <div>${parts.map(p => `<div style="display:flex;gap:8px;align-items:center;margin:9px 0;font-size:14px"><i style="width:13px;height:13px;border-radius:50%;background:${p.color}"></i><span style="width:84px">${p.label}</span><b>${total ? Math.round(p.value / total * 100) : 0}%</b></div>`).join('')}</div></div>`;
+}
+
+function gantt(list, showNote = true) {
+  if (!list.length) return '<p class="note">No projects.</p>';
+  const s = new Date(Math.min(...list.map(p => D(p.StartDate)))), e = new Date(Math.max(...list.map(p => D(p.EndDate))));
+  s.setUTCDate(1);
+  const total = (e - s) / 86400000, pos = d => ((D(d) - s) / 86400000) / total * 100;
+  const ticks = []; const t = new Date(s);
+  while (t <= e) { ticks.push(new Date(t)); t.setUTCMonth(t.getUTCMonth() + 1); }
+  const step = Math.ceil(ticks.length / 7);
+  const head = ticks.map((d, i) => i % step === 0 ? `<span style="position:absolute;left:${(d - s) / 86400000 / total * 100}%;transform:translateX(-2px)">${MON[d.getUTCMonth()]}${d.getUTCMonth() === 0 || i === 0 ? ' ' + String(d.getUTCFullYear()).slice(2) : ''}</span>` : '').join('');
+  const today = pos(window.__status);
+  const todayLine = today >= 0 && today <= 100 ? `<div style="position:absolute;left:${today}%;top:0;bottom:0;border-left:2px dashed ${C.red}"></div>` : '';
+  const rows = list.map(p => {
+    const l = pos(p.StartDate), w = pos(p.EndDate) - l, col = statusColor(p.status);
+    return `<div style="display:flex;align-items:center;margin:7px 0;font-size:13px"><div style="width:150px;flex:none;padding-right:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(p.ProjectName)}">${esc(p.ProjectName)}</div>
+      <div style="position:relative;flex:1;height:20px;background:#f2f5fa;border-radius:4px"><div title="${esc(p.ProjectName)}: ${p.StartDate} to ${p.EndDate} (${pct(p.actualPctComplete, 0)} complete)" style="position:absolute;left:${l}%;width:${w}%;height:100%;background:${col}55;border-radius:4px;overflow:hidden"><div style="width:${p.actualPctComplete * 100}%;height:100%;background:${col}"></div></div>${todayLine}</div></div>`;
+  }).join('');
+  return `<div style="display:flex"><div style="width:150px;flex:none"></div><div style="position:relative;flex:1;height:18px;font-size:11px;color:#555">${head}</div></div>${rows}
+    ${showNote ? `<div class="legend" style="margin-top:8px"><span><i style="background:${C.green}"></i>Completed</span><span><i style="background:${C.orange}"></i>In Progress</span><span><i style="background:${C.red}"></i>Delayed</span><span style="color:${C.red}">┆ Today</span></div>` : ''}`;
+}
+
+function ring(label, v, color) {
+  const R = 40, Cc = 2 * Math.PI * R, val = v ?? 0;
+  return `<div class="ring"><svg viewBox="0 0 100 100" width="100"><circle r="${R}" cx="50" cy="50" fill="none" stroke="#e6eaf2" stroke-width="9"/><circle r="${R}" cx="50" cy="50" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${Cc * val / 100} ${Cc}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" style="font-size:22px;font-weight:bold;fill:#14203a">${v === null ? '-' : val + '%'}</text></svg>${label}</div>`;
+}
+
+function siteMap(projects) {
+  const px = p => 18 + (p.Longitude - 76.6) / 4.8 * 264, py = p => 18 + (29.3 - p.Latitude) / 3.2 * 150;
+  const col = h => ({ 'On Track': C.green, 'At Risk': C.orange, Delayed: C.red }[h]);
+  const pins = projects.filter(p => p.Latitude != null && p.Longitude != null).map(p => `<g transform="translate(${px(p)},${py(p)})"><path d="M0 0C-9-10-9-22 0-22S9-10 0 0z" fill="${col(p.health)}" stroke="#fff" stroke-width="1.5"/><circle cy="-14" r="3" fill="#fff"/><title>${esc(p.ProjectName)} - ${esc(p.Location)} (${p.health})</title></g>`).join('');
+  return `<div style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 300 190" style="flex:1;min-width:0;background:#eef2f6;border-radius:10px"><path d="M0 120C60 100 90 140 150 110S250 90 300 100" stroke="#d5dde8" stroke-width="10" fill="none"/><path d="M40 0C60 60 100 90 120 190" stroke="#fff" stroke-width="5" fill="none"/><path d="M170 0C190 70 230 110 300 140" stroke="#fff" stroke-width="5" fill="none"/><path d="M0 40C80 50 160 30 300 50" stroke="#fff" stroke-width="3" fill="none"/>${pins}</svg>
+    <div style="font-size:13px;line-height:2"><div><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${C.green};margin-right:6px"></i>On Track</div><div><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${C.orange};margin-right:6px"></i>At Risk</div><div><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${C.red};margin-right:6px"></i>Delayed</div></div></div>`;
+}
+
+const icon = {
+  total: `<svg viewBox="0 0 40 40" width="38"><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="9" y="10" width="14" height="22"/><rect x="23" y="18" width="9" height="14"/><path d="M13 15h6M13 20h6M13 25h6M26 23h3M26 28h3"/></g></svg>`,
+  done: `<svg viewBox="0 0 40 40" width="36"><path d="M10 21l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  prog: `<svg viewBox="0 0 40 40" width="36"><circle cx="20" cy="20" r="14" fill="#fff" opacity=".35"/><path d="M20 20V6a14 14 0 0 1 12 21z" fill="#fff"/></svg>`,
+  warn: `<svg viewBox="0 0 40 40" width="38"><path d="M20 5L37 34H3z" fill="#fff"/><path d="M20 15v9" stroke="${C.red}" stroke-width="3.4"/><circle cx="20" cy="29" r="2" fill="${C.red}"/></svg>`
+};
+const kpi = (cls, bg, ic, label, value, sub) => `<div class="kpi ${cls}"><div class="ic" style="background:${bg}">${ic}</div><div><div class="l">${label}</div><div class="v">${value}</div></div><div class="s">${sub}</div></div>`;
+const cardIcon = c => `<svg viewBox="0 0 24 24" width="22"><rect x="3" y="12" width="4" height="9" fill="${c}"/><rect x="10" y="6" width="4" height="15" fill="${c}"/><rect x="17" y="3" width="4" height="18" fill="${c}"/></svg>`;
+
+// ---------- views ----------
+const views = {};
+
+views.overview = async el => {
+  const [ps, projects, sc, phases, delayed, contractors, res, ins] = await Promise.all([
+    api('project-status?' + q()), api('projects'), api('scurve?' + q()), api('budget-by-phase?' + q()),
+    api('delayed-tasks?' + q()), api('contractors?' + q()), api('resources?' + q()), api('insights?' + q())]);
+  const sel = projects.filter(p => state.project === 'all' || p.ProjectID === state.project);
+  const share = n => ps.total ? Math.round(n / ps.total * 100) + '% of projects' : '';
+  el.innerHTML = `
+  <div class="kpis">
+    ${kpi('', '#1e88e5', icon.total, 'Total Projects', ps.total, state.project === 'all' ? 'All Projects' : 'Selected')}
+    ${kpi('green', C.green, icon.done, 'Completed', ps.completed, share(ps.completed))}
+    ${kpi('amber', C.orange, icon.prog, 'In Progress', ps.inProgress, share(ps.inProgress))}
+    ${kpi('red', C.red, icon.warn, 'Delayed', ps.delayed, share(ps.delayed))}
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>${cardIcon(C.blue)} Budget vs Actual Cost</h3><div id="cBudget"></div></div>
+    <div class="card"><h3>${cardIcon(C.blue)} Project Progress – S Curve</h3><div id="cScurve"></div></div>
+    <div class="card"><h3>▦ Project Status</h3><div id="cDonut"></div></div>
+  </div>
+  <div class="grid g3b">
+    <div class="card"><h3><span style="color:${C.red}">▲</span> Delayed Tasks <span class="tag">● ${delayed.length} Tasks</span></h3><div class="tablewrap"><table class="compact">
+      <tr><th>Task</th><th>Project</th><th class="n">Delay (Days)</th><th>Status</th></tr>
+      ${delayed.slice(0, 4).map(t => `<tr><td>${esc(t.TaskName)}</td><td>${esc(t.ProjectName)}</td><td class="n">${t.delayDays}</td><td>${pill(t.delayDays >= 10 ? 'Overdue' : 'At Risk')}</td></tr>`).join('') || '<tr><td colspan="4">No delayed tasks</td></tr>'}</table></div></div>
+    <div class="card"><h3><span style="color:${C.orange}">🏆︎</span> Contractor Performance</h3>${[...contractors].sort((a, b) => b.score - a.score).slice(0, 5).map(c => `<div class="hb"><div class="nm">${esc(c.ContractorName)}</div><div class="tr"><i style="width:${c.score * 100}%"></i></div><b>${Math.round(c.score * 100)}%</b></div>`).join('')}</div>
+    <div class="card"><h3>▤ Project Timeline</h3>${gantt(sel.filter(p => p.status !== 'Completed').slice(0, 4), false)}</div>
+  </div>
+  <div class="grid g3c">
+    <div class="card"><h3>⚇ Resource Utilization</h3><div class="rings">${ring('Labour', res.labour, '#17a2a8')}${ring('Equipment', res.equipment, '#1e88e5')}${ring('Machines', res.machines, '#8a94ab')}</div></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" width="20"><path d="M12 22C6 14 5 11 5 8.5a7 7 0 0 1 14 0C19 11 18 14 12 22z" fill="${C.blue}"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg> Site Locations</h3>${siteMap(sel)}</div>
+    <div class="card insights"><h3>💡 Key Insights</h3><ul>${ins.map(i => `<li><b class="${i.ok ? 'ok' : 'bad'}">${i.ok ? '✔' : '✖'}</b><span>${esc(i.text)}</span></li>`).join('')}</ul></div>
+  </div>`;
+  if (state.project === 'all') barChart($('cBudget'), sel.map(p => p.ProjectName), [{ name: 'Planned Cost', color: C.blue, values: sel.map(p => p.plannedCost) }, { name: 'Actual Cost', color: C.orange, values: sel.map(p => p.actualCost) }], cr);
+  else barChart($('cBudget'), phases.map(p => p.phase), [{ name: 'Planned Cost', color: C.blue, values: phases.map(p => p.planned) }, { name: 'Actual Cost', color: C.orange, values: phases.map(p => p.actual) }], cr);
+  lineChart($('cScurve'), sc);
+  donut($('cDonut'), [{ label: 'Completed', value: ps.completed, color: C.green }, { label: 'In Progress', value: ps.inProgress, color: C.orange }, { label: 'Delayed', value: ps.delayed, color: C.red }], ps.total);
+};
+
+views.projects = async el => {
+  const all = await api('projects');
+  const list = all.filter(p => state.project === 'all' || p.ProjectID === state.project);
+  el.innerHTML = `<div class="card"><h3>▤ Projects</h3><div class="tablewrap"><table><tr><th>Project</th><th>Location</th><th>Manager</th><th>Start</th><th>End</th><th class="n">Budget</th><th class="n">Actual cost</th><th class="n">CPI</th><th>Progress</th><th class="n">Delayed tasks</th><th>Status</th></tr>
+  ${list.map(p => `<tr><td>${esc(p.ProjectName)}</td><td>${esc(p.Location)}</td><td>${esc(p.ProjectManager)}</td><td>${p.StartDate}</td><td>${p.EndDate}</td><td class="n">${inr(p.TotalBudget)}</td><td class="n">${inr(p.actualCost)}</td><td class="n ${p.cpi < 1 ? 'neg' : 'pos'}">${p.cpi.toFixed(2)}</td><td><div class="bar"><i style="width:${p.actualPctComplete * 100}%"></i></div></td><td class="n">${p.delayedTasks}</td><td>${pill(p.status)}</td></tr>`).join('')}</table></div></div>`;
+};
+
+views.timeline = async el => {
+  const all = await api('projects');
+  const list = all.filter(p => state.project === 'all' || p.ProjectID === state.project).sort((a, b) => a.StartDate.localeCompare(b.StartDate));
+  el.innerHTML = `<div class="card"><h3>▤ Timeline (Gantt)</h3>${gantt(list)}<p class="note">Light bar = planned duration, solid fill = actual % complete.</p></div>`;
+};
+
+views.budget = async el => {
+  const [phases, projects] = await Promise.all([api('budget-by-phase?' + q()), api('projects')]);
+  const list = projects.filter(p => state.project === 'all' || p.ProjectID === state.project);
+  el.innerHTML = `<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h3>${cardIcon(C.blue)} Planned vs Actual by phase</h3><div id="cPhase"></div></div>
+    <div class="card"><h3>${cardIcon(C.blue)} Planned vs Actual by project</h3><div id="cProj"></div></div></div>
+    <div class="card"><h3>₹ Cost summary by project</h3><div class="tablewrap"><table><tr><th>Project</th><th class="n">Budget</th><th class="n">Planned cost</th><th class="n">Actual cost</th><th class="n">Earned value</th><th class="n">Cost variance</th><th class="n">CPI</th><th class="n">Budget used</th></tr>
+    ${list.map(p => `<tr><td>${esc(p.ProjectName)}</td><td class="n">${inr(p.TotalBudget)}</td><td class="n">${inr(p.plannedCost)}</td><td class="n">${inr(p.actualCost)}</td><td class="n">${inr(p.earnedValue)}</td><td class="n ${p.costVariance < 0 ? 'neg' : 'pos'}">${p.costVariance < 0 ? '-' : ''}${inr(p.costVariance)}</td><td class="n ${p.cpi < 1 ? 'neg' : 'pos'}">${p.cpi.toFixed(2)}</td><td class="n">${pct(p.budgetUsedPct)}</td></tr>`).join('')}</table></div>
+    <p class="note">Cost variance = earned value − actual cost (negative = over cost for the work done). CPI = earned value / actual cost.</p></div>`;
+  barChart($('cPhase'), phases.map(p => p.phase), [{ name: 'Planned', color: C.blue, values: phases.map(p => p.planned) }, { name: 'Actual', color: C.orange, values: phases.map(p => p.actual) }], cr);
+  barChart($('cProj'), list.map(p => p.ProjectName), [{ name: 'Planned', color: C.blue, values: list.map(p => p.plannedCost) }, { name: 'Actual', color: C.orange, values: list.map(p => p.actualCost) }], cr);
+};
+
+views.site = async el => {
+  const [sc, rows] = await Promise.all([api('scurve?' + q()), api('tasks?' + q())]);
+  if (rows.error) throw new Error(rows.error);
+  el.innerHTML = `<div class="card"><h3>${cardIcon(C.blue)} Project Progress – S Curve</h3><div id="cS"></div></div>
+  <div class="card"><h3>▲ Update site progress</h3><p class="note">Change % complete or actual cost, then press <b>Save</b> (or Enter). The result shows in the row and KPIs are recalculated.</p><div class="tablewrap"><table>
+  <tr><th>ID</th><th>Task</th><th>Project</th><th>Contractor</th><th>Status</th><th>% complete</th><th>Actual cost (Rs)</th><th></th></tr>
+  ${rows.map(t => `<tr><td>${t.TaskID}</td><td>${esc(t.TaskName)}</td><td>${esc(t.ProjectName)}</td><td>${esc(t.ContractorName)}</td><td id="st_${t.TaskID}">${pill(t.Status)}</td>
+  <td><input type="number" min="0" max="100" step="1" id="p_${t.TaskID}" value="${Math.round(t.PercentComplete * 100)}"></td>
+  <td><input type="number" min="0" step="1000" id="c_${t.TaskID}" value="${t.ActualCost}"></td>
+  <td><button class="save" data-id="${t.TaskID}">Save</button><div id="m_${t.TaskID}" class="note" style="font-size:12px;margin:4px 0 0"></div></td></tr>`).join('')}</table></div></div>`;
+  lineChart($('cS'), sc, true);
+};
+
+// Save one task row. Shows the result inside the row and as a toast.
+async function saveRow(id) {
+  const msg = $('m_' + id), pEl = $('p_' + id), cEl = $('c_' + id);
+  if (!pEl || !cEl) return;
+  const showMsg = (text, bad) => { if (msg) { msg.textContent = text; msg.style.color = bad ? '#e04848' : '#2e9e6a'; } };
+  const pc = Number(pEl.value), cost = Number(cEl.value);
+  if (pEl.value === '' || !isFinite(pc) || pc < 0 || pc > 100) return showMsg('% complete must be between 0 and 100', true);
+  if (cEl.value === '' || !isFinite(cost) || cost < 0) return showMsg('Actual cost must be a number, 0 or more', true);
+  showMsg('Saving…', false);
+  const r = await api('tasks/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ PercentComplete: pc / 100, ActualCost: cost }) });
+  if (r.error) { showMsg('✖ ' + r.error, true); return toast(r.error); }
+  toast(`${id} saved → ${r.Status}`);
+  const y = window.scrollY; await render(); window.scrollTo(0, y);
+  const m2 = $('m_' + id); if (m2) { m2.textContent = '✔ Saved'; m2.style.color = '#2e9e6a'; }
+}
+
+// One-time delegated listeners (survive re-renders, no duplicates)
+$('view').addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.id; if (e.target.classList.contains('save') && id) saveRow(id); });
+$('view').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id && /^[pc]_/.test(e.target.id)) saveRow(e.target.id.slice(2)); });
+
+views.resources = async el => {
+  const r = await api('resources?' + q());
+  el.innerHTML = `<div class="card big"><h3>⚇ Resource Utilization</h3><div class="rings">${ring('Labour', r.labour, '#17a2a8')}${ring('Equipment', r.equipment, '#1e88e5')}${ring('Machines', r.machines, '#8a94ab')}</div>
+  <p class="note" style="text-align:center">Average across ${r.projects} active project${r.projects === 1 ? '' : 's'} (completed projects are excluded).</p></div>`;
+};
+
+views.contractors = async el => {
+  const rows = (await api('contractors?' + q())).sort((a, b) => b.score - a.score);
+  el.innerHTML = `<div class="card"><h3>🏆︎ Contractor Performance</h3>${rows.map(c => `<div class="hb"><div class="nm">${esc(c.ContractorName)}</div><div class="tr"><i style="width:${c.score * 100}%"></i></div><b>${Math.round(c.score * 100)}%</b></div>`).join('')}</div>
+  <div class="card"><h3>Contractor-wise details</h3><div class="tablewrap"><table><tr><th>Contractor</th><th>Trade</th><th class="n">Tasks</th><th class="n">Delayed</th><th class="n">Delay days</th><th class="n">CPI</th><th class="n">On-time %</th><th class="n">Quality</th><th class="n">Score</th></tr>
+  ${rows.map(c => `<tr><td>${esc(c.ContractorName)}</td><td>${c.Trade}</td><td class="n">${c.tasks}</td><td class="n">${c.delayedTasks}</td><td class="n">${c.delayDays}</td><td class="n ${c.cpi < 1 ? 'neg' : 'pos'}">${c.cpi.toFixed(2)}</td><td class="n">${pct(c.onTimePct, 0)}</td><td class="n">${c.QualityRating}</td><td class="n"><b>${Math.round(c.score * 100)}</b></td></tr>`).join('')}</table></div>
+  <p class="note">Score = 40% cost efficiency (CPI, max 1) + 30% schedule (1 − delayed %) + 30% quality rating / 5.</p></div>`;
+};
+
+views.reports = async el => {
+  const delayed = await api('delayed-tasks?' + q());
+  el.innerHTML = `<div class="card"><h3>▣ Reports</h3><p class="note" style="font-size:14px;color:#14203a">Export data for the selected project filter, or print the current dashboard.</p>
+  <div class="actions"><a href="/api/export/tasks.csv?${q()}"><button class="btn">Download all tasks (CSV)</button></a>
+  <a href="/api/export/delayed.csv?${q()}"><button class="btn danger">Download delayed tasks (CSV) · ${delayed.length}</button></a>
+  <button class="btn alt" onclick="window.print()">Print / Save as PDF</button></div></div>`;
+};
+
+views.settings = async el => {
+  el.innerHTML = `<div class="card"><h3>⚙ Settings</h3><p style="font-size:14px">Status date (reporting date): <b>${window.__status}</b></p>
+  <p class="note">Data is stored in <code>data/data.json</code>.</p></div>
+  <div class="card"><h3>⇪ Import tasks (MS Project / Excel → CSV)</h3>
+  <p class="note" style="font-size:13px;color:#14203a;line-height:1.6">In MS Project use <b>File → Export → CSV</b> (or in Excel <b>Save As → CSV</b>). Required columns: <b>Project</b> (ProjectID or ProjectName), <b>Task Name</b>, <b>Start</b>, <b>Finish</b>, <b>Cost</b>. Optional: Contractor (or Resource Names), Phase, Actual Start/Finish, % Complete, Actual Cost. Contractor and project must already exist. Status is recalculated automatically.</p>
+  <div class="actions" style="align-items:center"><input type="file" id="csvFile" accept=".csv,text/csv">
+  <select id="importMode"><option value="replace">Replace all tasks</option><option value="append">Append to existing tasks</option></select>
+  <button class="btn alt" id="doImport">Import CSV</button>
+  <a href="/api/export/tasks.csv?project=all"><button class="btn">Download template (current tasks)</button></a></div>
+  <pre id="importMsg" class="note" style="white-space:pre-wrap"></pre></div>
+  <div class="card"><h3>Reset</h3><div class="actions"><button class="btn danger" id="reset">Reset to sample data</button></div></div>`;
+  $('doImport').onclick = async () => {
+    const f = $('csvFile').files[0]; if (!f) return toast('Choose a CSV file first');
+    const r = await api('import/tasks?mode=' + $('importMode').value, { method: 'POST', headers: { 'Content-Type': 'text/csv' }, body: await f.text() });
+    $('importMsg').textContent = r.error ? '✖ ' + r.error + '\n' + (r.details || []).join('\n') : `✔ Imported ${r.imported} tasks (${r.mode}). Total tasks: ${r.totalTasks}`;
+    if (!r.error) toast('Import successful');
+  };
+  $('reset').onclick = async () => { if (!confirm('Discard all edits and restore the sample data?')) return; await api('reset', { method: 'POST' }); toast('Sample data restored'); init(); };
+};
+
+
+// ---------- Add Data (create project / contractor / task) ----------
+const fv = id => $(id).value.trim();
+function requireFields(pairs) {
+  const missing = pairs.filter(([id]) => !fv(id)).map(([, label]) => label);
+  return missing.length ? 'Please fill in: ' + missing.join(', ') : null;
+}
+async function submitNew(path, payload, msgId, okText) {
+  const m = $(msgId); m.textContent = 'Saving…'; m.style.color = '';
+  const r = await api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  if (r.error) { m.textContent = '✖ ' + r.error; m.style.color = '#e04848'; return; }
+  toast(okText(r.created));
+  await init();   // refreshes project filter, dropdowns and the current view
+}
+
+views.entry = async el => {
+  const [projects, contractors] = await Promise.all([api('projects'), api('contractor-list')]);
+  const pOpts = projects.map(p => `<option value="${esc(p.ProjectID)}">${esc(p.ProjectName)}</option>`).join('');
+  const cOpts = contractors.map(c => `<option value="${esc(c.ContractorID)}">${esc(c.ContractorName)} (${esc(c.Trade)})</option>`).join('');
+  el.innerHTML = `
+  <div class="card"><h3>＋ Add project</h3><p class="note">After creating a project, you can add tasks to it.</p>
+    <div class="formgrid">
+      <label>Project name *<input id="f_pn"></label>
+      <label>Location<input id="f_pl"></label>
+      <label>Project manager<input id="f_pm"></label>
+      <label>Total budget (Rs) *<input id="f_pb" type="number" min="1" step="100000"></label>
+      <label>Start date *<input id="f_ps" type="date"></label>
+      <label>End date *<input id="f_pe" type="date"></label>
+    </div>
+    <div class="actions"><button class="btn" id="btnP">Add project</button></div><p class="note" id="m_P"></p></div>
+
+  <div class="card"><h3>＋ Add contractor</h3>
+    <div class="formgrid">
+      <label>Contractor name *<input id="f_cn"></label>
+      <label>Trade *<select id="f_ct"><option>Civil</option><option>Electrical</option><option>Plumbing</option><option>Structural</option><option>Finishing</option><option>Other</option></select></label>
+      <label>Quality rating (0–5)<input id="f_cr" type="number" min="0" max="5" step="0.1" placeholder="3"></label>
+    </div>
+    <div class="actions"><button class="btn" id="btnC">Add contractor</button></div><p class="note" id="m_C"></p></div>
+
+  <div class="card"><h3>＋ Add task</h3><p class="note">Once added, the task appears on the Site Progress, Gantt, Budget and Contractor pages.</p>
+    <div class="formgrid">
+      <label>Project *<select id="f_tp"><option value="">-- select --</option>${pOpts}</select></label>
+      <label>Task name *<input id="f_tn"></label>
+      <label>Phase<input id="f_tph" placeholder="General"></label>
+      <label>Contractor *<select id="f_tc"><option value="">-- select --</option>${cOpts}</select></label>
+      <label>Planned start *<input id="f_ts" type="date"></label>
+      <label>Planned finish *<input id="f_tf" type="date"></label>
+      <label>Planned cost (Rs) *<input id="f_tpc" type="number" min="0" step="1000"></label>
+      <label>Actual cost so far (Rs)<input id="f_tac" type="number" min="0" step="1000" placeholder="0"></label>
+      <label>% complete (0–100)<input id="f_tpt" type="number" min="0" max="100" step="1" placeholder="0"></label>
+    </div>
+    <div class="actions"><button class="btn" id="btnT">Add task</button></div><p class="note" id="m_T"></p></div>`;
+
+  $('btnP').onclick = () => {
+    const err = requireFields([['f_pn','Project name'],['f_pb','Budget'],['f_ps','Start date'],['f_pe','End date']]);
+    if (err) { $('m_P').textContent = '✖ ' + err; $('m_P').style.color = '#e04848'; return; }
+    submitNew('projects', { ProjectName: fv('f_pn'), Location: fv('f_pl'), ProjectManager: fv('f_pm'), TotalBudget: fv('f_pb'), StartDate: fv('f_ps'), EndDate: fv('f_pe') },
+      'm_P', c => `Project "${c.ProjectName}" added (${c.ProjectID})`);
+  };
+  $('btnC').onclick = () => {
+    const err = requireFields([['f_cn','Contractor name']]);
+    if (err) { $('m_C').textContent = '✖ ' + err; $('m_C').style.color = '#e04848'; return; }
+    submitNew('contractors', { ContractorName: fv('f_cn'), Trade: $('f_ct').value, QualityRating: fv('f_cr') },
+      'm_C', c => `Contractor "${c.ContractorName}" added (${c.ContractorID})`);
+  };
+  $('btnT').onclick = () => {
+    const err = requireFields([['f_tp','Project'],['f_tn','Task name'],['f_tc','Contractor'],['f_ts','Planned start'],['f_tf','Planned finish'],['f_tpc','Planned cost']]);
+    if (err) { $('m_T').textContent = '✖ ' + err; $('m_T').style.color = '#e04848'; return; }
+    submitNew('tasks', { ProjectID: fv('f_tp'), TaskName: fv('f_tn'), Phase: fv('f_tph'), ContractorID: fv('f_tc'),
+      PlannedStart: fv('f_ts'), PlannedFinish: fv('f_tf'), PlannedCost: fv('f_tpc'), ActualCost: fv('f_tac'), PercentComplete: fv('f_tpt') },
+      'm_T', t => `Task "${t.TaskName}" added (${t.TaskID})`);
+  };
+};
+
+// ---------- app shell ----------
+async function render() { const el = $('view'); try { await views[state.view](el); } catch (e) { console.error(e); el.innerHTML = '<div class="card">Could not load data. Is the server running?</div>'; } }
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.view = b.dataset.view;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+$('projectFilter').addEventListener('change', e => { state.project = e.target.value; render(); });
+
+async function init() {
+  const [meta, projects] = await Promise.all([api('meta'), api('projects')]);
+  window.__status = meta.statusDate;
+  const d = D(meta.statusDate);
+  $('statusDate').textContent = `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  const s = new Date(Math.min(...projects.map(p => D(p.StartDate)))), e = new Date(Math.max(...projects.map(p => D(p.EndDate))));
+  $('range').textContent = `${MON[s.getUTCMonth()]} ${s.getUTCFullYear()} – ${MON[e.getUTCMonth()]} ${e.getUTCFullYear()}`;
+  $('projectFilter').innerHTML = '<option value="all">All Projects</option>' + projects.map(p => `<option value="${p.ProjectID}">${esc(p.ProjectName)}</option>`).join('');
+  $('projectFilter').value = state.project;
+  render();
+}
+init();
+
+</script>
+</body>
+</html>

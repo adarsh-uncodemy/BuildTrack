@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildTrack Analytics - Construction Project Tracking Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="logo">
+    <svg viewBox="0 0 100 80" width="86" height="70" aria-hidden="true">
+      <path d="M18 34a32 30 0 0 1 64 0z" fill="#f5b800"/><rect x="12" y="34" width="76" height="7" rx="3" fill="#f5b800"/>
+      <rect x="44" y="8" width="12" height="26" fill="#d99a00"/>
+      <g fill="none" stroke="#f5b800" stroke-width="4"><rect x="20" y="48" width="18" height="26"/><rect x="62" y="48" width="18" height="26"/><path d="M20 61h18M62 61h18M50 46v28"/></g>
+    </svg>
+    <b>BuildTrack</b><span>Analytics</span>
+  </div>
+  <nav id="nav">
+    <button class="active" data-view="overview"><i>⌂</i>Overview</button>
+    <button data-view="projects"><i>▤</i>Projects</button>
+    <button data-view="timeline"><i>☰</i>Timeline (Gantt)</button>
+    <button data-view="budget"><i>₹</i>Budget &amp; Costs</button>
+    <button data-view="site"><i>▲</i>Site Progress</button>
+    <button data-view="resources"><i>⚇</i>Resources</button>
+    <button data-view="contractors"><i>☻</i>Contractors</button>
+    <button data-view="reports"><i>▣</i>Reports</button>
+    <button data-view="entry"><i>＋</i>Add Data</button>
+    <button data-view="settings"><i>⚙</i>Settings</button>
+  </nav>
+  <div class="updated"><span class="dot"></span><div>Status date<br><b id="statusDate">-</b></div></div>
+</aside>
+
+<div id="content">
+  <header class="hero">
+    <svg class="scene" viewBox="0 0 700 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2f55" stop-opacity="0"/><stop offset="1" stop-color="#f09a3a" stop-opacity=".55"/></linearGradient></defs>
+      <rect width="700" height="220" fill="url(#sky)"/>
+      <g fill="#0c1424" opacity=".92">
+        <rect x="360" y="120" width="170" height="100"/><rect x="545" y="90" width="120" height="130"/><rect x="300" y="160" width="70" height="60"/>
+      </g>
+      <g stroke="#f5b800" stroke-width="3" fill="none" opacity=".95">
+        <path d="M470 220V30M486 220V30M470 50l16 16M470 80l16 16M470 110l16 16M470 140l16 16M470 170l16 16"/>
+        <path d="M330 38h300M330 38l140-22 60 22M600 38v40"/><rect x="596" y="78" width="8" height="12" fill="#f5b800"/>
+      </g>
+      <g stroke="#2a3b5e" stroke-width="2"><path d="M375 140h140M375 160h140M375 180h140M560 110h90M560 130h90M560 150h90"/></g>
+    </svg>
+    <div class="hero-text">
+      <h1>Construction Project<br>Tracking Dashboard</h1>
+      <p>Plan <i>•</i> Monitor <i>•</i> Deliver</p>
+    </div>
+    <div class="hero-filters">
+      <select id="projectFilter" aria-label="Project filter"><option value="all">All Projects</option></select>
+      <div class="range" id="range">-</div>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "construction-project-tracking-dashboard-power-bi",
+  "version": "1.0.0",
+  "description": "Construction Project Tracking Dashboard - Node.js backend + HTML/CSS/JS frontend (no dependencies)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "license": "MIT"
+}

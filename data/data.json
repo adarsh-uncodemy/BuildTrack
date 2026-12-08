@@ -1,0 +1,2234 @@
+{
+ "statusDate": "2026-11-27",
+ "projects": [
+  {
+   "ProjectID": "P01",
+   "ProjectName": "Skyline Residential Tower",
+   "Location": "Noida",
+   "TotalBudget": 180000000,
+   "StartDate": "2026-01-05",
+   "EndDate": "2027-06-30",
+   "ProjectManager": "Rohit Verma",
+   "Latitude": 28.5355,
+   "Longitude": 77.391
+  },
+  {
+   "ProjectID": "P02",
+   "ProjectName": "Metro Mall Phase-2",
+   "Location": "Gurugram",
+   "TotalBudget": 120000000,
+   "StartDate": "2026-02-02",
+   "EndDate": "2027-03-31",
+   "ProjectManager": "Neha Kapoor",
+   "Latitude": 28.4595,
+   "Longitude": 77.0266
+  },
+  {
+   "ProjectID": "P03",
+   "ProjectName": "Greenfield Warehouse Hub",
+   "Location": "Ghaziabad",
+   "TotalBudget": 65000000,
+   "StartDate": "2026-03-02",
+   "EndDate": "2026-12-31",
+   "ProjectManager": "Amit Sharma",
+   "Latitude": 28.6692,
+   "Longitude": 77.4538
+  },
+  {
+   "ProjectID": "P04",
+   "ProjectName": "City Hospital Annexe",
+   "Location": "Lucknow",
+   "TotalBudget": 90000000,
+   "StartDate": "2026-04-06",
+   "EndDate": "2027-05-15",
+   "ProjectManager": "Priya Singh",
+   "Latitude": 26.8467,
+   "Longitude": 80.9462
+  },
+  {
+   "ProjectID": "P05",
+   "ProjectName": "Highway Link Road",
+   "Location": "Meerut",
+   "TotalBudget": 150000000,
+   "StartDate": "2025-11-03",
+   "EndDate": "2026-09-15",
+   "ProjectManager": "Sanjay Gupta",
+   "Latitude": 28.9845,
+   "Longitude": 77.7064
+  },
+  {
+   "ProjectID": "P06",
+   "ProjectName": "Riverside Bridge",
+   "Location": "Agra",
+   "TotalBudget": 85000000,
+   "StartDate": "2025-12-01",
+   "EndDate": "2026-08-31",
+   "ProjectManager": "Kavita Rao",
+   "Latitude": 27.1767,
+   "Longitude": 78.0081
+  },
+  {
+   "ProjectID": "P07",
+   "ProjectName": "Tech Park Block-B",
+   "Location": "Noida",
+   "TotalBudget": 110000000,
+   "StartDate": "2026-05-04",
+   "EndDate": "2027-08-31",
+   "ProjectManager": "Vikram Joshi",
+   "Latitude": 28.57,
+   "Longitude": 77.32
+  },
+  {
+   "ProjectID": "P08",
+   "ProjectName": "Community School Complex",
+   "Location": "Kanpur",
+   "TotalBudget": 45000000,
+   "StartDate": "2026-06-01",
+   "EndDate": "2027-02-28",
+   "ProjectManager": "Anita Desai",
+   "Latitude": 26.4499,
+   "Longitude": 80.3319
+  }
+ ],
+ "tasks": [
+  {
+   "TaskID": "T001",
+   "ProjectID": "P01",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-01-05",
+   "PlannedFinish": "2026-01-18",
+   "ActualStart": "2026-01-05",
+   "ActualFinish": null,
+   "PercentComplete": 0.3,
+   "PlannedCost": 4140000,
+   "ActualCost": 50,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T002",
+   "ProjectID": "P01",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-01-18",
+   "PlannedFinish": "2026-02-01",
+   "ActualStart": "2026-01-18",
+   "ActualFinish": "2026-01-29",
+   "PercentComplete": 1,
+   "PlannedCost": 4140000,
+   "ActualCost": 4436000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T003",
+   "ProjectID": "P01",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-02-01",
+   "PlannedFinish": "2026-03-13",
+   "ActualStart": "2026-02-01",
+   "ActualFinish": "2026-03-23",
+   "PercentComplete": 1,
+   "PlannedCost": 12420000,
+   "ActualCost": 13259000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T004",
+   "ProjectID": "P01",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-03-13",
+   "PlannedFinish": "2026-04-23",
+   "ActualStart": "2026-03-14",
+   "ActualFinish": "2026-05-13",
+   "PercentComplete": 1,
+   "PlannedCost": 12420000,
+   "ActualCost": 13671000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T005",
+   "ProjectID": "P01",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-04-23",
+   "PlannedFinish": "2026-07-13",
+   "ActualStart": "2026-04-24",
+   "ActualFinish": "2026-08-07",
+   "PercentComplete": 1,
+   "PlannedCost": 24840000,
+   "ActualCost": 29329000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T006",
+   "ProjectID": "P01",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-07-13",
+   "PlannedFinish": "2026-10-02",
+   "ActualStart": "2026-07-16",
+   "ActualFinish": "2026-10-18",
+   "PercentComplete": 1,
+   "PlannedCost": 24840000,
+   "ActualCost": 28821000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T007",
+   "ProjectID": "P01",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-10-02",
+   "PlannedFinish": "2026-11-12",
+   "ActualStart": "2026-10-08",
+   "ActualFinish": null,
+   "PercentComplete": 0.96,
+   "PlannedCost": 12420000,
+   "ActualCost": 12116000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T008",
+   "ProjectID": "P01",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-11-12",
+   "PlannedFinish": "2026-12-22",
+   "ActualStart": "2026-11-13",
+   "ActualFinish": null,
+   "PercentComplete": 0.37,
+   "PlannedCost": 12420000,
+   "ActualCost": 4593000,
+   "Status": "In Progress"
+  },
+  {
+   "TaskID": "T009",
+   "ProjectID": "P01",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-12-22",
+   "PlannedFinish": "2027-01-18",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 8280000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T010",
+   "ProjectID": "P01",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2027-01-18",
+   "PlannedFinish": "2027-02-14",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0.5,
+   "PlannedCost": 8280000,
+   "ActualCost": 1000000,
+   "Status": "In Progress"
+  },
+  {
+   "TaskID": "T011",
+   "ProjectID": "P01",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-02-14",
+   "PlannedFinish": "2027-04-23",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 20700000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T012",
+   "ProjectID": "P01",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-04-23",
+   "PlannedFinish": "2027-06-30",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 20700000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T013",
+   "ProjectID": "P02",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-02-02",
+   "PlannedFinish": "2026-02-12",
+   "ActualStart": "2026-02-07",
+   "ActualFinish": "2026-02-23",
+   "PercentComplete": 1,
+   "PlannedCost": 2760000,
+   "ActualCost": 2881000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T014",
+   "ProjectID": "P02",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-02-12",
+   "PlannedFinish": "2026-02-23",
+   "ActualStart": "2026-02-15",
+   "ActualFinish": "2026-02-22",
+   "PercentComplete": 1,
+   "PlannedCost": 2760000,
+   "ActualCost": 2885000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T015",
+   "ProjectID": "P02",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-02-23",
+   "PlannedFinish": "2026-03-26",
+   "ActualStart": "2026-02-27",
+   "ActualFinish": "2026-04-03",
+   "PercentComplete": 1,
+   "PlannedCost": 8280000,
+   "ActualCost": 9345000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T016",
+   "ProjectID": "P02",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-03-26",
+   "PlannedFinish": "2026-04-27",
+   "ActualStart": "2026-03-26",
+   "ActualFinish": "2026-05-01",
+   "PercentComplete": 1,
+   "PlannedCost": 8280000,
+   "ActualCost": 9527000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T017",
+   "ProjectID": "P02",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-04-27",
+   "PlannedFinish": "2026-06-29",
+   "ActualStart": "2026-05-03",
+   "ActualFinish": "2026-08-06",
+   "PercentComplete": 1,
+   "PlannedCost": 16560000,
+   "ActualCost": 19088000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T018",
+   "ProjectID": "P02",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-06-29",
+   "PlannedFinish": "2026-09-01",
+   "ActualStart": "2026-07-01",
+   "ActualFinish": "2026-10-10",
+   "PercentComplete": 1,
+   "PlannedCost": 16560000,
+   "ActualCost": 19527000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T019",
+   "ProjectID": "P02",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-09-01",
+   "PlannedFinish": "2026-10-02",
+   "ActualStart": "2026-09-02",
+   "ActualFinish": "2026-10-10",
+   "PercentComplete": 1,
+   "PlannedCost": 8280000,
+   "ActualCost": 7997000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T020",
+   "ProjectID": "P02",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-10-02",
+   "PlannedFinish": "2026-11-03",
+   "ActualStart": "2026-10-07",
+   "ActualFinish": "2026-11-02",
+   "PercentComplete": 1,
+   "PlannedCost": 8280000,
+   "ActualCost": 8203000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T021",
+   "ProjectID": "P02",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-11-03",
+   "PlannedFinish": "2026-11-24",
+   "ActualStart": "2026-11-08",
+   "ActualFinish": null,
+   "PercentComplete": 0.83,
+   "PlannedCost": 5520000,
+   "ActualCost": 4733000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T022",
+   "ProjectID": "P02",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-11-24",
+   "PlannedFinish": "2026-12-15",
+   "ActualStart": "2026-11-26",
+   "ActualFinish": null,
+   "PercentComplete": 0.12,
+   "PlannedCost": 5520000,
+   "ActualCost": 737000,
+   "Status": "In Progress"
+  },
+  {
+   "TaskID": "T023",
+   "ProjectID": "P02",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-12-15",
+   "PlannedFinish": "2027-02-06",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 13800000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T024",
+   "ProjectID": "P02",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-02-06",
+   "PlannedFinish": "2027-03-31",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 13800000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T025",
+   "ProjectID": "P03",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-03-02",
+   "PlannedFinish": "2026-03-09",
+   "ActualStart": "2026-03-03",
+   "ActualFinish": "2026-03-07",
+   "PercentComplete": 1,
+   "PlannedCost": 1495000,
+   "ActualCost": 1602000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T026",
+   "ProjectID": "P03",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-03-09",
+   "PlannedFinish": "2026-03-17",
+   "ActualStart": "2026-03-09",
+   "ActualFinish": "2026-03-21",
+   "PercentComplete": 1,
+   "PlannedCost": 1495000,
+   "ActualCost": 1609000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T027",
+   "ProjectID": "P03",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-03-17",
+   "PlannedFinish": "2026-04-09",
+   "ActualStart": "2026-03-22",
+   "ActualFinish": "2026-04-16",
+   "PercentComplete": 1,
+   "PlannedCost": 4485000,
+   "ActualCost": 4879000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T028",
+   "ProjectID": "P03",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-04-09",
+   "PlannedFinish": "2026-05-01",
+   "ActualStart": "2026-04-14",
+   "ActualFinish": "2026-05-12",
+   "PercentComplete": 1,
+   "PlannedCost": 4485000,
+   "ActualCost": 4844000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T029",
+   "ProjectID": "P03",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-05-01",
+   "PlannedFinish": "2026-06-16",
+   "ActualStart": "2026-05-06",
+   "ActualFinish": "2026-06-19",
+   "PercentComplete": 1,
+   "PlannedCost": 8970000,
+   "ActualCost": 10678000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T030",
+   "ProjectID": "P03",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-06-16",
+   "PlannedFinish": "2026-08-01",
+   "ActualStart": "2026-06-20",
+   "ActualFinish": "2026-08-06",
+   "PercentComplete": 1,
+   "PlannedCost": 8970000,
+   "ActualCost": 10121000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T031",
+   "ProjectID": "P03",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-08-01",
+   "PlannedFinish": "2026-08-23",
+   "ActualStart": "2026-08-03",
+   "ActualFinish": "2026-08-21",
+   "PercentComplete": 1,
+   "PlannedCost": 4485000,
+   "ActualCost": 4481000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T032",
+   "ProjectID": "P03",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-08-23",
+   "PlannedFinish": "2026-09-15",
+   "ActualStart": "2026-08-27",
+   "ActualFinish": "2026-09-27",
+   "PercentComplete": 1,
+   "PlannedCost": 4485000,
+   "ActualCost": 4215000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T033",
+   "ProjectID": "P03",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-09-15",
+   "PlannedFinish": "2026-09-30",
+   "ActualStart": "2026-09-15",
+   "ActualFinish": "2026-10-06",
+   "PercentComplete": 1,
+   "PlannedCost": 2990000,
+   "ActualCost": 3112000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T034",
+   "ProjectID": "P03",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-09-30",
+   "PlannedFinish": "2026-10-16",
+   "ActualStart": "2026-10-05",
+   "ActualFinish": null,
+   "PercentComplete": 0.83,
+   "PlannedCost": 2990000,
+   "ActualCost": 2610000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T035",
+   "ProjectID": "P03",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-10-16",
+   "PlannedFinish": "2026-11-23",
+   "ActualStart": "2026-10-19",
+   "ActualFinish": null,
+   "PercentComplete": 0.88,
+   "PlannedCost": 7475000,
+   "ActualCost": 6707000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T036",
+   "ProjectID": "P03",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-11-23",
+   "PlannedFinish": "2026-12-31",
+   "ActualStart": "2026-11-25",
+   "ActualFinish": null,
+   "PercentComplete": 0.1,
+   "PlannedCost": 7475000,
+   "ActualCost": 791000,
+   "Status": "In Progress"
+  },
+  {
+   "TaskID": "T037",
+   "ProjectID": "P04",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-04-06",
+   "PlannedFinish": "2026-04-16",
+   "ActualStart": "2026-04-06",
+   "ActualFinish": "2026-04-16",
+   "PercentComplete": 1,
+   "PlannedCost": 2070000,
+   "ActualCost": 2192000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T038",
+   "ProjectID": "P04",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-04-16",
+   "PlannedFinish": "2026-04-26",
+   "ActualStart": "2026-04-18",
+   "ActualFinish": "2026-04-27",
+   "PercentComplete": 1,
+   "PlannedCost": 2070000,
+   "ActualCost": 2190000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T039",
+   "ProjectID": "P04",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-04-26",
+   "PlannedFinish": "2026-05-26",
+   "ActualStart": "2026-04-28",
+   "ActualFinish": "2026-06-05",
+   "PercentComplete": 1,
+   "PlannedCost": 6210000,
+   "ActualCost": 7060000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T040",
+   "ProjectID": "P04",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-05-26",
+   "PlannedFinish": "2026-06-25",
+   "ActualStart": "2026-05-31",
+   "ActualFinish": "2026-06-30",
+   "PercentComplete": 1,
+   "PlannedCost": 6210000,
+   "ActualCost": 7283000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T041",
+   "ProjectID": "P04",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-06-25",
+   "PlannedFinish": "2026-08-25",
+   "ActualStart": "2026-06-29",
+   "ActualFinish": "2026-09-07",
+   "PercentComplete": 1,
+   "PlannedCost": 12420000,
+   "ActualCost": 14289000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T042",
+   "ProjectID": "P04",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-08-25",
+   "PlannedFinish": "2026-10-25",
+   "ActualStart": "2026-08-27",
+   "ActualFinish": null,
+   "PercentComplete": 0.85,
+   "PlannedCost": 12420000,
+   "ActualCost": 12555000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T043",
+   "ProjectID": "P04",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-10-25",
+   "PlannedFinish": "2026-11-24",
+   "ActualStart": "2026-10-26",
+   "ActualFinish": null,
+   "PercentComplete": 0.95,
+   "PlannedCost": 6210000,
+   "ActualCost": 5581000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T044",
+   "ProjectID": "P04",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-11-24",
+   "PlannedFinish": "2026-12-24",
+   "ActualStart": "2026-11-28",
+   "ActualFinish": null,
+   "PercentComplete": 0.1,
+   "PlannedCost": 6210000,
+   "ActualCost": 636000,
+   "Status": "In Progress"
+  },
+  {
+   "TaskID": "T045",
+   "ProjectID": "P04",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-12-24",
+   "PlannedFinish": "2027-01-13",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 4140000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T046",
+   "ProjectID": "P04",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2027-01-13",
+   "PlannedFinish": "2027-02-03",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 4140000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T047",
+   "ProjectID": "P04",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-02-03",
+   "PlannedFinish": "2027-03-25",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 10350000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T048",
+   "ProjectID": "P04",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-03-25",
+   "PlannedFinish": "2027-05-15",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 10350000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T049",
+   "ProjectID": "P05",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2025-11-03",
+   "PlannedFinish": "2025-11-10",
+   "ActualStart": "2025-11-04",
+   "ActualFinish": "2025-11-13",
+   "PercentComplete": 1,
+   "PlannedCost": 3450000,
+   "ActualCost": 3704000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T050",
+   "ProjectID": "P05",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2025-11-10",
+   "PlannedFinish": "2025-11-18",
+   "ActualStart": "2025-11-10",
+   "ActualFinish": "2025-11-30",
+   "PercentComplete": 1,
+   "PlannedCost": 3450000,
+   "ActualCost": 3701000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T051",
+   "ProjectID": "P05",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2025-11-18",
+   "PlannedFinish": "2025-12-12",
+   "ActualStart": "2025-11-22",
+   "ActualFinish": "2025-12-13",
+   "PercentComplete": 1,
+   "PlannedCost": 10350000,
+   "ActualCost": 11161000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T052",
+   "ProjectID": "P05",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2025-12-12",
+   "PlannedFinish": "2026-01-05",
+   "ActualStart": "2025-12-16",
+   "ActualFinish": "2026-01-07",
+   "PercentComplete": 1,
+   "PlannedCost": 10350000,
+   "ActualCost": 11320000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T053",
+   "ProjectID": "P05",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-01-05",
+   "PlannedFinish": "2026-02-21",
+   "ActualStart": "2026-01-08",
+   "ActualFinish": "2026-02-21",
+   "PercentComplete": 1,
+   "PlannedCost": 20700000,
+   "ActualCost": 23029000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T054",
+   "ProjectID": "P05",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-02-21",
+   "PlannedFinish": "2026-04-10",
+   "ActualStart": "2026-02-27",
+   "ActualFinish": "2026-05-04",
+   "PercentComplete": 1,
+   "PlannedCost": 20700000,
+   "ActualCost": 24432000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T055",
+   "ProjectID": "P05",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-04-10",
+   "PlannedFinish": "2026-05-03",
+   "ActualStart": "2026-04-12",
+   "ActualFinish": "2026-04-29",
+   "PercentComplete": 1,
+   "PlannedCost": 10350000,
+   "ActualCost": 9740000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T056",
+   "ProjectID": "P05",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-05-03",
+   "PlannedFinish": "2026-05-27",
+   "ActualStart": "2026-05-05",
+   "ActualFinish": "2026-06-07",
+   "PercentComplete": 1,
+   "PlannedCost": 10350000,
+   "ActualCost": 10548000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T057",
+   "ProjectID": "P05",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-05-27",
+   "PlannedFinish": "2026-06-12",
+   "ActualStart": "2026-05-28",
+   "ActualFinish": "2026-06-17",
+   "PercentComplete": 1,
+   "PlannedCost": 6900000,
+   "ActualCost": 7394000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T058",
+   "ProjectID": "P05",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-06-12",
+   "PlannedFinish": "2026-06-28",
+   "ActualStart": "2026-06-16",
+   "ActualFinish": "2026-07-11",
+   "PercentComplete": 1,
+   "PlannedCost": 6900000,
+   "ActualCost": 7116000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T059",
+   "ProjectID": "P05",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-06-28",
+   "PlannedFinish": "2026-08-06",
+   "ActualStart": "2026-06-28",
+   "ActualFinish": "2026-08-15",
+   "PercentComplete": 1,
+   "PlannedCost": 17250000,
+   "ActualCost": 17495000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T060",
+   "ProjectID": "P05",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-08-06",
+   "PlannedFinish": "2026-09-15",
+   "ActualStart": "2026-08-07",
+   "ActualFinish": "2026-09-23",
+   "PercentComplete": 1,
+   "PlannedCost": 17250000,
+   "ActualCost": 17507000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T061",
+   "ProjectID": "P06",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2025-12-01",
+   "PlannedFinish": "2025-12-07",
+   "ActualStart": "2025-12-03",
+   "ActualFinish": "2025-12-05",
+   "PercentComplete": 1,
+   "PlannedCost": 1955000,
+   "ActualCost": 1964000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T062",
+   "ProjectID": "P06",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2025-12-07",
+   "PlannedFinish": "2025-12-14",
+   "ActualStart": "2025-12-12",
+   "ActualFinish": "2025-12-13",
+   "PercentComplete": 1,
+   "PlannedCost": 1955000,
+   "ActualCost": 2041000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T063",
+   "ProjectID": "P06",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2025-12-14",
+   "PlannedFinish": "2026-01-04",
+   "ActualStart": "2025-12-19",
+   "ActualFinish": "2026-01-16",
+   "PercentComplete": 1,
+   "PlannedCost": 5865000,
+   "ActualCost": 6400000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T064",
+   "ProjectID": "P06",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-01-04",
+   "PlannedFinish": "2026-01-24",
+   "ActualStart": "2026-01-07",
+   "ActualFinish": "2026-01-27",
+   "PercentComplete": 1,
+   "PlannedCost": 5865000,
+   "ActualCost": 6302000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T065",
+   "ProjectID": "P06",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-01-24",
+   "PlannedFinish": "2026-03-06",
+   "ActualStart": "2026-01-26",
+   "ActualFinish": "2026-03-26",
+   "PercentComplete": 1,
+   "PlannedCost": 11730000,
+   "ActualCost": 13579000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T066",
+   "ProjectID": "P06",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-03-06",
+   "PlannedFinish": "2026-04-16",
+   "ActualStart": "2026-03-11",
+   "ActualFinish": "2026-04-22",
+   "PercentComplete": 1,
+   "PlannedCost": 11730000,
+   "ActualCost": 13414000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T067",
+   "ProjectID": "P06",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-04-16",
+   "PlannedFinish": "2026-05-06",
+   "ActualStart": "2026-04-21",
+   "ActualFinish": "2026-05-06",
+   "PercentComplete": 1,
+   "PlannedCost": 5865000,
+   "ActualCost": 5495000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T068",
+   "ProjectID": "P06",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-05-06",
+   "PlannedFinish": "2026-05-27",
+   "ActualStart": "2026-05-12",
+   "ActualFinish": "2026-05-27",
+   "PercentComplete": 1,
+   "PlannedCost": 5865000,
+   "ActualCost": 5603000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T069",
+   "ProjectID": "P06",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-05-27",
+   "PlannedFinish": "2026-06-10",
+   "ActualStart": "2026-05-30",
+   "ActualFinish": "2026-06-09",
+   "PercentComplete": 1,
+   "PlannedCost": 3910000,
+   "ActualCost": 4081000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T070",
+   "ProjectID": "P06",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-06-10",
+   "PlannedFinish": "2026-06-23",
+   "ActualStart": "2026-06-13",
+   "ActualFinish": "2026-06-22",
+   "PercentComplete": 1,
+   "PlannedCost": 3910000,
+   "ActualCost": 4277000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T071",
+   "ProjectID": "P06",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-06-23",
+   "PlannedFinish": "2026-07-27",
+   "ActualStart": "2026-06-26",
+   "ActualFinish": "2026-07-27",
+   "PercentComplete": 1,
+   "PlannedCost": 9775000,
+   "ActualCost": 9429000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T072",
+   "ProjectID": "P06",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-07-27",
+   "PlannedFinish": "2026-08-31",
+   "ActualStart": "2026-08-02",
+   "ActualFinish": "2026-08-28",
+   "PercentComplete": 1,
+   "PlannedCost": 9775000,
+   "ActualCost": 10336000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T073",
+   "ProjectID": "P07",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-05-04",
+   "PlannedFinish": "2026-05-16",
+   "ActualStart": "2026-05-10",
+   "ActualFinish": "2026-05-20",
+   "PercentComplete": 1,
+   "PlannedCost": 2530000,
+   "ActualCost": 2543000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T074",
+   "ProjectID": "P07",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-05-16",
+   "PlannedFinish": "2026-05-28",
+   "ActualStart": "2026-05-17",
+   "ActualFinish": "2026-05-29",
+   "PercentComplete": 1,
+   "PlannedCost": 2530000,
+   "ActualCost": 2670000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T075",
+   "ProjectID": "P07",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-05-28",
+   "PlannedFinish": "2026-07-03",
+   "ActualStart": "2026-05-29",
+   "ActualFinish": "2026-07-12",
+   "PercentComplete": 1,
+   "PlannedCost": 7590000,
+   "ActualCost": 8078000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T076",
+   "ProjectID": "P07",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-07-03",
+   "PlannedFinish": "2026-08-08",
+   "ActualStart": "2026-07-09",
+   "ActualFinish": "2026-09-16",
+   "PercentComplete": 1,
+   "PlannedCost": 7590000,
+   "ActualCost": 8231000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T077",
+   "ProjectID": "P07",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-08-08",
+   "PlannedFinish": "2026-10-20",
+   "ActualStart": "2026-08-13",
+   "ActualFinish": null,
+   "PercentComplete": 0.77,
+   "PlannedCost": 15180000,
+   "ActualCost": 14057000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T078",
+   "ProjectID": "P07",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-10-20",
+   "PlannedFinish": "2027-01-01",
+   "ActualStart": "2026-10-24",
+   "ActualFinish": null,
+   "PercentComplete": 0.45,
+   "PlannedCost": 15180000,
+   "ActualCost": 7983000,
+   "Status": "In Progress"
+  },
+  {
+   "TaskID": "T079",
+   "ProjectID": "P07",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2027-01-01",
+   "PlannedFinish": "2027-02-06",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 7590000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T080",
+   "ProjectID": "P07",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2027-02-06",
+   "PlannedFinish": "2027-03-14",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 7590000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T081",
+   "ProjectID": "P07",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2027-03-14",
+   "PlannedFinish": "2027-04-07",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 5060000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T082",
+   "ProjectID": "P07",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2027-04-07",
+   "PlannedFinish": "2027-05-02",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 5060000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T083",
+   "ProjectID": "P07",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-05-02",
+   "PlannedFinish": "2027-07-01",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 12650000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T084",
+   "ProjectID": "P07",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-07-01",
+   "PlannedFinish": "2027-08-31",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 12650000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T085",
+   "ProjectID": "P08",
+   "TaskName": "Site Prep - Part 1",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-06-01",
+   "PlannedFinish": "2026-06-07",
+   "ActualStart": "2026-06-07",
+   "ActualFinish": "2026-06-19",
+   "PercentComplete": 1,
+   "PlannedCost": 1035000,
+   "ActualCost": 1109000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T086",
+   "ProjectID": "P08",
+   "TaskName": "Site Prep - Part 2",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-06-07",
+   "PlannedFinish": "2026-06-14",
+   "ActualStart": "2026-06-12",
+   "ActualFinish": "2026-06-22",
+   "PercentComplete": 1,
+   "PlannedCost": 1035000,
+   "ActualCost": 1117000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T087",
+   "ProjectID": "P08",
+   "TaskName": "Foundation - Part 1",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-06-14",
+   "PlannedFinish": "2026-07-05",
+   "ActualStart": "2026-06-18",
+   "ActualFinish": "2026-07-11",
+   "PercentComplete": 1,
+   "PlannedCost": 3105000,
+   "ActualCost": 3596000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T088",
+   "ProjectID": "P08",
+   "TaskName": "Foundation - Part 2",
+   "Phase": "Foundation",
+   "ContractorID": "C02",
+   "PlannedStart": "2026-07-05",
+   "PlannedFinish": "2026-07-25",
+   "ActualStart": "2026-07-09",
+   "ActualFinish": "2026-07-24",
+   "PercentComplete": 1,
+   "PlannedCost": 3105000,
+   "ActualCost": 3450000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T089",
+   "ProjectID": "P08",
+   "TaskName": "Structure - Part 1",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-07-25",
+   "PlannedFinish": "2026-09-04",
+   "ActualStart": "2026-07-29",
+   "ActualFinish": "2026-09-16",
+   "PercentComplete": 1,
+   "PlannedCost": 6210000,
+   "ActualCost": 7350000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T090",
+   "ProjectID": "P08",
+   "TaskName": "Structure - Part 2",
+   "Phase": "Structure",
+   "ContractorID": "C05",
+   "PlannedStart": "2026-09-04",
+   "PlannedFinish": "2026-10-15",
+   "ActualStart": "2026-09-09",
+   "ActualFinish": null,
+   "PercentComplete": 0.77,
+   "PlannedCost": 6210000,
+   "ActualCost": 5618000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T091",
+   "ProjectID": "P08",
+   "TaskName": "Electrical - Part 1",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-10-15",
+   "PlannedFinish": "2026-11-04",
+   "ActualStart": "2026-10-18",
+   "ActualFinish": null,
+   "PercentComplete": 0.91,
+   "PlannedCost": 3105000,
+   "ActualCost": 2667000,
+   "Status": "Delayed"
+  },
+  {
+   "TaskID": "T092",
+   "ProjectID": "P08",
+   "TaskName": "Electrical - Part 2",
+   "Phase": "Electrical",
+   "ContractorID": "C03",
+   "PlannedStart": "2026-11-04",
+   "PlannedFinish": "2026-11-24",
+   "ActualStart": "2026-11-07",
+   "ActualFinish": "2026-12-01",
+   "PercentComplete": 1,
+   "PlannedCost": 3105000,
+   "ActualCost": 3173000,
+   "Status": "Completed"
+  },
+  {
+   "TaskID": "T093",
+   "ProjectID": "P08",
+   "TaskName": "Plumbing - Part 1",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-11-24",
+   "PlannedFinish": "2026-12-08",
+   "ActualStart": "2026-11-24",
+   "ActualFinish": null,
+   "PercentComplete": 0.2,
+   "PlannedCost": 2070000,
+   "ActualCost": 437000,
+   "Status": "In Progress"
+  },
+  {
+   "TaskID": "T094",
+   "ProjectID": "P08",
+   "TaskName": "Plumbing - Part 2",
+   "Phase": "Plumbing",
+   "ContractorID": "C04",
+   "PlannedStart": "2026-12-08",
+   "PlannedFinish": "2026-12-22",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 2070000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T095",
+   "ProjectID": "P08",
+   "TaskName": "Finishing - Part 1",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2026-12-22",
+   "PlannedFinish": "2027-01-25",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 5175000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T096",
+   "ProjectID": "P08",
+   "TaskName": "Finishing - Part 2",
+   "Phase": "Finishing",
+   "ContractorID": "C06",
+   "PlannedStart": "2027-01-25",
+   "PlannedFinish": "2027-02-28",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0,
+   "PlannedCost": 5175000,
+   "ActualCost": 0,
+   "Status": "Not Started"
+  },
+  {
+   "TaskID": "T097",
+   "ProjectID": "P01",
+   "TaskName": "Test Task",
+   "Phase": "Site Prep",
+   "ContractorID": "C01",
+   "PlannedStart": "2026-12-01",
+   "PlannedFinish": "2026-12-10",
+   "ActualStart": null,
+   "ActualFinish": null,
+   "PercentComplete": 0.4,
+   "PlannedCost": 500000,
+   "ActualCost": 200000,
+   "Status": "In Progress"
+  }
+ ],
+ "contractors": [
+  {
+   "ContractorID": "C01",
+   "ContractorName": "Shakti Civil Works",
+   "Trade": "Civil",
+   "QualityRating": 4.2
+  },
+  {
+   "ContractorID": "C02",
+   "ContractorName": "BuildRight Infra",
+   "Trade": "Civil",
+   "QualityRating": 3.6
+  },
+  {
+   "ContractorID": "C03",
+   "ContractorName": "PowerGrid Electricals",
+   "Trade": "Electrical",
+   "QualityRating": 4.5
+  },
+  {
+   "ContractorID": "C04",
+   "ContractorName": "AquaFlow Plumbing",
+   "Trade": "Plumbing",
+   "QualityRating": 3.8
+  },
+  {
+   "ContractorID": "C05",
+   "ContractorName": "SteelCraft Structures",
+   "Trade": "Structural",
+   "QualityRating": 3.3
+  },
+  {
+   "ContractorID": "C06",
+   "ContractorName": "FinishPro Interiors",
+   "Trade": "Finishing",
+   "QualityRating": 4
+  }
+ ],
+ "progress": [
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-01-31",
+   "PlannedCumPct": 0.0041,
+   "ActualCumPct": 0.0039
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-02-28",
+   "PlannedCumPct": 0.0114,
+   "ActualCumPct": 0.0107
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-03-31",
+   "PlannedCumPct": 0.025,
+   "ActualCumPct": 0.0237
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-04-30",
+   "PlannedCumPct": 0.0474,
+   "ActualCumPct": 0.0432
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-05-31",
+   "PlannedCumPct": 0.0855,
+   "ActualCumPct": 0.0802
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.1437,
+   "ActualCumPct": 0.1327
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.2326,
+   "ActualCumPct": 0.22
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 0.3522,
+   "ActualCumPct": 0.3315
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-09-30",
+   "PlannedCumPct": 0.4883,
+   "ActualCumPct": 0.4607
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-10-31",
+   "PlannedCumPct": 0.6305,
+   "ActualCumPct": 0.5936
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-11-30",
+   "PlannedCumPct": 0.7501,
+   "ActualCumPct": 0.6911
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2026-12-31",
+   "PlannedCumPct": 0.8441,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2027-01-31",
+   "PlannedCumPct": 0.9081,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2027-02-28",
+   "PlannedCumPct": 0.9456,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2027-03-31",
+   "PlannedCumPct": 0.9713,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2027-04-30",
+   "PlannedCumPct": 0.9861,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2027-05-31",
+   "PlannedCumPct": 0.995,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P01",
+   "MonthEnd": "2027-06-30",
+   "PlannedCumPct": 1,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-02-28",
+   "PlannedCumPct": 0.0057,
+   "ActualCumPct": 0.0051
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-03-31",
+   "PlannedCumPct": 0.0189,
+   "ActualCumPct": 0.0164
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-04-30",
+   "PlannedCumPct": 0.0442,
+   "ActualCumPct": 0.0395
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-05-31",
+   "PlannedCumPct": 0.094,
+   "ActualCumPct": 0.0839
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.1792,
+   "ActualCumPct": 0.1559
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.3166,
+   "ActualCumPct": 0.2821
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 0.494,
+   "ActualCumPct": 0.434
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-09-30",
+   "PlannedCumPct": 0.6676,
+   "ActualCumPct": 0.5829
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-10-31",
+   "PlannedCumPct": 0.8098,
+   "ActualCumPct": 0.721
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-11-30",
+   "PlannedCumPct": 0.8994,
+   "ActualCumPct": 0.7828
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2026-12-31",
+   "PlannedCumPct": 0.9523,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2027-01-31",
+   "PlannedCumPct": 0.9799,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2027-02-28",
+   "PlannedCumPct": 0.9927,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P02",
+   "MonthEnd": "2027-03-31",
+   "PlannedCumPct": 1,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-03-31",
+   "PlannedCumPct": 0.0106,
+   "ActualCumPct": 0.01
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-04-30",
+   "PlannedCumPct": 0.0386,
+   "ActualCumPct": 0.0366
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-05-31",
+   "PlannedCumPct": 0.1099,
+   "ActualCumPct": 0.1048
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.2554,
+   "ActualCumPct": 0.2488
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.4917,
+   "ActualCumPct": 0.4808
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 0.7316,
+   "ActualCumPct": 0.6961
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-09-30",
+   "PlannedCumPct": 0.8831,
+   "ActualCumPct": 0.8526
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-10-31",
+   "PlannedCumPct": 0.9584,
+   "ActualCumPct": 0.9164
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-11-30",
+   "PlannedCumPct": 0.9882,
+   "ActualCumPct": 0.9669
+  },
+  {
+   "ProjectID": "P03",
+   "MonthEnd": "2026-12-31",
+   "PlannedCumPct": 1,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-04-30",
+   "PlannedCumPct": 0.0054,
+   "ActualCumPct": 0.0049
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-05-31",
+   "PlannedCumPct": 0.0192,
+   "ActualCumPct": 0.0176
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.0463,
+   "ActualCumPct": 0.041
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.101,
+   "ActualCumPct": 0.0926
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 0.2,
+   "ActualCumPct": 0.1777
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-09-30",
+   "PlannedCumPct": 0.348,
+   "ActualCumPct": 0.319
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-10-31",
+   "PlannedCumPct": 0.5376,
+   "ActualCumPct": 0.4793
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-11-30",
+   "PlannedCumPct": 0.712,
+   "ActualCumPct": 0.6307
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2026-12-31",
+   "PlannedCumPct": 0.8446,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2027-01-31",
+   "PlannedCumPct": 0.9245,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2027-02-28",
+   "PlannedCumPct": 0.9639,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2027-03-31",
+   "PlannedCumPct": 0.9864,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2027-04-30",
+   "PlannedCumPct": 0.997,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P04",
+   "MonthEnd": "2027-05-31",
+   "PlannedCumPct": 1,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2025-11-30",
+   "PlannedCumPct": 0.009,
+   "ActualCumPct": 0.0086
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2025-12-31",
+   "PlannedCumPct": 0.0343,
+   "ActualCumPct": 0.0326
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-01-31",
+   "PlannedCumPct": 0.0958,
+   "ActualCumPct": 0.091
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-02-28",
+   "PlannedCumPct": 0.2107,
+   "ActualCumPct": 0.2002
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-03-31",
+   "PlannedCumPct": 0.4205,
+   "ActualCumPct": 0.3995
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-04-30",
+   "PlannedCumPct": 0.6552,
+   "ActualCumPct": 0.6225
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-05-31",
+   "PlannedCumPct": 0.8385,
+   "ActualCumPct": 0.803
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.9343,
+   "ActualCumPct": 0.9058
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.9783,
+   "ActualCumPct": 0.9605
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 0.9959,
+   "ActualCumPct": 0.99
+  },
+  {
+   "ProjectID": "P05",
+   "MonthEnd": "2026-09-30",
+   "PlannedCumPct": 1,
+   "ActualCumPct": 1
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2025-12-31",
+   "PlannedCumPct": 0.0133,
+   "ActualCumPct": 0.0124
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-01-31",
+   "PlannedCumPct": 0.0532,
+   "ActualCumPct": 0.0495
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-02-28",
+   "PlannedCumPct": 0.1446,
+   "ActualCumPct": 0.1344
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-03-31",
+   "PlannedCumPct": 0.3513,
+   "ActualCumPct": 0.3268
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-04-30",
+   "PlannedCumPct": 0.6228,
+   "ActualCumPct": 0.5792
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-05-31",
+   "PlannedCumPct": 0.8407,
+   "ActualCumPct": 0.7912
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.9447,
+   "ActualCumPct": 0.9071
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.986,
+   "ActualCumPct": 0.9664
+  },
+  {
+   "ProjectID": "P06",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 1,
+   "ActualCumPct": 1
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-05-31",
+   "PlannedCumPct": 0.005,
+   "ActualCumPct": 0.0049
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.0149,
+   "ActualCumPct": 0.0146
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.0336,
+   "ActualCumPct": 0.0323
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 0.0672,
+   "ActualCumPct": 0.0647
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-09-30",
+   "PlannedCumPct": 0.1226,
+   "ActualCumPct": 0.1185
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-10-31",
+   "PlannedCumPct": 0.2135,
+   "ActualCumPct": 0.2063
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-11-30",
+   "PlannedCumPct": 0.3383,
+   "ActualCumPct": 0.3255
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2026-12-31",
+   "PlannedCumPct": 0.4948,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-01-31",
+   "PlannedCumPct": 0.6522,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-02-28",
+   "PlannedCumPct": 0.7719,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-03-31",
+   "PlannedCumPct": 0.8677,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-04-30",
+   "PlannedCumPct": 0.9269,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-05-31",
+   "PlannedCumPct": 0.9631,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-06-30",
+   "PlannedCumPct": 0.9828,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-07-31",
+   "PlannedCumPct": 0.994,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P07",
+   "MonthEnd": "2027-08-31",
+   "PlannedCumPct": 1,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2026-06-30",
+   "PlannedCumPct": 0.0127,
+   "ActualCumPct": 0.0117
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2026-07-31",
+   "PlannedCumPct": 0.0516,
+   "ActualCumPct": 0.0484
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2026-08-31",
+   "PlannedCumPct": 0.1559,
+   "ActualCumPct": 0.1491
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2026-09-30",
+   "PlannedCumPct": 0.3637,
+   "ActualCumPct": 0.3443
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2026-10-31",
+   "PlannedCumPct": 0.6449,
+   "ActualCumPct": 0.616
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2026-11-30",
+   "PlannedCumPct": 0.8491,
+   "ActualCumPct": 0.8018
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2026-12-31",
+   "PlannedCumPct": 0.9504,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2027-01-31",
+   "PlannedCumPct": 0.988,
+   "ActualCumPct": null
+  },
+  {
+   "ProjectID": "P08",
+   "MonthEnd": "2027-02-28",
+   "PlannedCumPct": 1,
+   "ActualCumPct": null
+  }
+ ],
+ "resources": [
+  {
+   "ProjectID": "P01",
+   "LabourPct": 71,
+   "EquipmentPct": 80,
+   "MachinesPct": 83
+  },
+  {
+   "ProjectID": "P02",
+   "LabourPct": 88,
+   "EquipmentPct": 55,
+   "MachinesPct": 67
+  },
+  {
+   "ProjectID": "P03",
+   "LabourPct": 71,
+   "EquipmentPct": 68,
+   "MachinesPct": 75
+  },
+  {
+   "ProjectID": "P04",
+   "LabourPct": 87,
+   "EquipmentPct": 75,
+   "MachinesPct": 77
+  },
+  {
+   "ProjectID": "P07",
+   "LabourPct": 76,
+   "EquipmentPct": 83,
+   "MachinesPct": 61
+  },
+  {
+   "ProjectID": "P08",
+   "LabourPct": 78,
+   "EquipmentPct": 85,
+   "MachinesPct": 58
+  }
+ ]
+}
